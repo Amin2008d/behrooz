@@ -1,0 +1,26 @@
+{
+  "name": "behrooz",
+  "version": "1.0.0",
+  "description": "Behrooz Bespoke website",
+  "scripts": {
+    "build": "tailwindcss -i ./src/styles.css -o ./site/assets/css/style.css --minify",
+    "dev": "tailwindcss -i ./src/styles.css -o ./site/assets/css/style.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/viracle-dev/behrooz.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/viracle-dev/behrooz/issues"
+  },
+  "homepage": "https://github.com/viracle-dev/behrooz#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}

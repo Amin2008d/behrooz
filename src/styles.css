@@ -1,0 +1,108 @@
+/* ================================================================
+   شخصی‌دوزی بهروز — ورودی Tailwind
+   خروجی: site/assets/css/style.css   (npm run build / npm run dev)
+   قواعد هویت: پالت فقط از لوگو، تم تیره، بدون شیشه، بدون گوشهٔ گرد،
+   بدون انیمیشن اسکرول. فقط زوم ملایم عکس و تغییر رنگ روی هاور.
+   ================================================================ */
+
+@import "tailwindcss" source(none);
+@source "../site/**/*.html";
+
+/* فونت‌ها لوکال‌اند؛ مسیرها نسبت به site/assets/css/ */
+@font-face{font-family:'Vazirmatn';src:url('../../fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('../../fonts/Vazirmatn-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('../../fonts/Vazirmatn-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('../../fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Cormorant';src:url('../../fonts/Cormorant-400.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant';src:url('../../fonts/Cormorant-400i.woff2') format('woff2');font-weight:400 700;font-style:italic;font-display:swap}
+
+@theme{
+  /* پالت برگرفته از لوگو */
+  --color-ink:#0A110D;        /* زمینه: سبز تقریباً سیاه */
+  --color-ink-2:#0E1712;      /* پنل */
+  --color-forest:#14402A;     /* سبز حروف لوگو */
+  --color-forest-deep:#0F2B1D;
+  --color-gold:#D4B04E;       /* طلایی لوگو */
+  --color-gold-lit:#E6CC7E;
+  --color-emerald:#22A355;    /* نگین — فقط تأکیدهای ریز */
+  --color-ivory:#EFE7D4;
+  --color-ivory-2:#B8B3A4;
+  --color-ivory-3:#8A897D;
+  --color-line:rgb(212 176 78 / .24);
+  --color-hair:rgb(239 231 212 / .09);
+
+  --font-fa:'Vazirmatn','Segoe UI',Tahoma,sans-serif;
+  --font-la:'Cormorant',Georgia,serif;
+
+  --ease-lux:cubic-bezier(.22,.61,.36,1);
+}
+
+@layer base{
+  html{-webkit-text-size-adjust:100%}
+  body{
+    @apply bg-ink text-ivory font-fa antialiased overflow-x-hidden;
+    line-height:2;
+    font-variant-numeric:lining-nums;
+  }
+  ::selection{@apply bg-gold text-ink}
+  :focus-visible{outline:1px solid var(--color-gold);outline-offset:4px}
+  h1,h2,h3{line-height:1.35}
+}
+
+@layer components{
+  /* محفظه */
+  .wrap{@apply mx-auto max-w-[1320px] px-5 sm:px-10 lg:px-[72px]}
+
+  /* برچسب لاتین با خط طلایی */
+  .eyebrow{
+    @apply flex items-center gap-3.5 font-la text-[.82rem] uppercase tracking-[.32em] text-gold whitespace-nowrap;
+    @apply max-sm:text-[.72rem] max-sm:tracking-[.2em];
+  }
+  .eyebrow::before{content:"";@apply h-px w-[34px] bg-gold max-sm:w-[22px]}
+
+  /* لینک متنی با فلش — جایگزین دکمه */
+  .arrow-link{
+    @apply inline-flex items-center gap-[18px] whitespace-nowrap font-semibold text-ivory transition-colors duration-300 ease-lux hover:text-gold-lit;
+  }
+  .arrow-link svg{
+    @apply h-3 w-11 flex-none fill-none stroke-current transition-transform duration-300 ease-lux;
+    stroke-width:1;
+  }
+  .arrow-link:hover svg{transform:translateX(-5px)}
+  .arrow-link.arrow-up:hover svg{transform:translateY(-4px)}
+
+  /* قاب عکس: فقط زوم ملایم */
+  .zoom{@apply relative block overflow-hidden bg-ink-2}
+  .zoom img{@apply h-full w-full object-cover transition-transform duration-[1100ms] ease-lux}
+  .zoom:hover img{transform:scale(1.04)}
+
+  /* هدر شفاف: سایهٔ نرم تا متن و آیکون‌ها روی عکس خوانا بمانند */
+  .hdr-shadow:not(.is-solid) a,
+  .hdr-shadow:not(.is-solid) > div:first-child{text-shadow:0 1px 14px rgb(0 0 0 / .55)}
+  .hdr-shadow:not(.is-solid) svg,
+  .hdr-shadow:not(.is-solid) img{filter:drop-shadow(0 1px 8px rgb(0 0 0 / .5))}
+
+  /* خانهٔ بهروز: روایت با اسکرول (فقط دسکتاپ) */
+  @media (min-width:1024px){
+    .house-img{opacity:0;transform:scale(1.06);transition:opacity 1s var(--ease-lux),transform 1.6s var(--ease-lux)}
+    .house-img.is-on{opacity:1;transform:none}
+    .house-step{opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .8s var(--ease-lux),transform .8s var(--ease-lux)}
+    .house-step.is-on{opacity:1;transform:none;pointer-events:auto}
+    #houseIndex li{position:relative;color:var(--color-ivory-3);transition:color .5s var(--ease-lux)}
+    #houseIndex li::before{content:"";position:absolute;top:calc(-1.25rem - 1px);inset-inline:0;height:2px;background:transparent;transition:background-color .5s var(--ease-lux)}
+    #houseIndex li.is-on{color:var(--color-ivory)}
+    #houseIndex li.is-on::before{background:var(--color-gold)}
+    #houseIndex li span{color:var(--color-gold);font-size:.95rem}
+  }
+
+  /* قلب علاقه‌مندی روی کارت محصول */
+  .fav[aria-pressed="true"] svg{fill:currentColor}
+
+  /* عنوان ستون فوتر */
+  .foot-title{@apply mb-5 font-la text-[.8rem] uppercase tracking-[.28em] text-gold}
+  .foot-link{@apply text-[.88rem] text-ivory-2 transition-colors duration-300 hover:text-ivory}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .zoom img,.arrow-link svg,.house-img,.house-step{transition:none}
+}
