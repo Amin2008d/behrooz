@@ -1,0 +1,51 @@
+# ─── Archives / exported bundles ───────────────────────────────
+# Zipped copies of the site (e.g. behrooz.zip) are generated for
+# hand-off and must not be versioned alongside the source.
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# ─── OS junk ───────────────────────────────────────────────────
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+# Windows "downloaded from internet" streams copied into WSL
+*:Zone.Identifier
+
+# ─── Editors / IDEs ────────────────────────────────────────────
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# ─── Tooling (if a build step or dev server is added later) ────
+node_modules/
+dist/
+.cache/
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ─── Local env / secrets ───────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─── Claude Code local settings ────────────────────────────────
+.claude/settings.local.json
+
+# ─── Scratch / temp ────────────────────────────────────────────
+tmp/
+temp/
+*.tmp
+*.bak

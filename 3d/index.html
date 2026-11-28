@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بهروز | سفارش آنلاین کت و شلوار</title>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./assets/vendor/three.module.js",
+    "three/addons/controls/OrbitControls.js": "./assets/vendor/OrbitControls.js",
+    "three/addons/loaders/RGBELoader.js": "./assets/vendor/RGBELoader.js"
+  }
+}
+</script>
+
+<style>
+  /* ---------- fonts (local, offline) ---------- */
+  @font-face{font-family:'Vazirmatn';src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Vazirmatn';src:url('assets/fonts/Vazirmatn-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Vazirmatn';src:url('assets/fonts/Vazirmatn-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Vazirmatn';src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'Cormorant';src:url('assets/fonts/Cormorant-400.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+  @font-face{font-family:'Cormorant';src:url('assets/fonts/Cormorant-400i.woff2') format('woff2');font-weight:400 700;font-style:italic;font-display:swap}
+
+  :root{
+    --bg:#efe9dd; --panel:#faf7f1; --ink:#232227; --ink-soft:#6b6759;
+    --line:#ded6c6; --gold:#9a763f; --gold-soft:#c9a86a; --shadow:rgba(60,50,30,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Vazirmatn',sans-serif; color:var(--ink); background:var(--bg);
+    overflow:hidden; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold)} a:hover{color:var(--ink)}
+  #app{display:flex; height:100vh; width:100vw}
+
+  /* ---- Stage ---- */
+  #stage{position:relative; flex:1; min-width:0;
+    background:radial-gradient(120% 120% at 50% 30%, #f7f2e8 0%, #ece5d6 55%, #ddd3bf 100%);}
+  #canvas{display:block; width:100%; height:100%}
+  #stage .topbar{position:absolute; top:0; inset-inline:0; display:flex; align-items:center;
+    justify-content:space-between; padding:22px 30px; pointer-events:none}
+  .brand{display:flex; flex-direction:column; line-height:1}
+  .brand .fa{font-size:26px; font-weight:600; letter-spacing:.02em}
+  .brand .en{font-family:'Cormorant',serif; font-size:12px; letter-spacing:.42em;
+    color:var(--ink-soft); margin-top:6px; padding-inline-start:2px}
+  .tagline{font-family:'Cormorant',serif; font-style:italic; font-size:15px;
+    color:var(--ink-soft)}
+  .hint{position:absolute; inset-inline:0; bottom:20px; text-align:center; font-size:12px;
+    color:var(--ink-soft); letter-spacing:.02em; pointer-events:none; opacity:.8}
+  .hint b{color:var(--gold); font-weight:500}
+
+  /* stage tools */
+  .tools{position:absolute; bottom:18px; inset-inline-start:22px; display:flex; gap:8px}
+  .tool{width:38px; height:38px; display:grid; place-items:center; cursor:pointer;
+    border:1px solid var(--line); background:rgba(255,255,255,.72); backdrop-filter:blur(6px);
+    border-radius:10px; color:var(--ink-soft); transition:.16s}
+  .tool:hover{border-color:var(--gold-soft); color:var(--ink)}
+  .tool.on{border-color:var(--gold); color:var(--gold); background:#fbf6ec}
+  .tool svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---- Loading ---- */
+  #load{position:absolute; inset:0; display:grid; place-items:center; z-index:5;
+    background:radial-gradient(120% 120% at 50% 35%, #f7f2e8 0%, #e9e1d0 100%);
+    transition:opacity .7s ease; }
+  #load.done{opacity:0; pointer-events:none}
+  .load-in{text-align:center; width:230px}
+  .load-in .mk{font-family:'Cormorant',serif; font-size:13px; letter-spacing:.42em;
+    color:var(--ink-soft); margin-bottom:20px}
+  .bar{height:1.5px; background:var(--line); position:relative; overflow:hidden}
+  .bar i{position:absolute; inset-block:0; inset-inline-start:0; width:0%;
+    background:var(--gold); transition:width .35s ease}
+  .load-in .st{font-size:11px; color:var(--ink-soft); margin-top:14px; letter-spacing:.02em}
+
+  /* ---- Panel ---- */
+  #panel{width:392px; flex:none; background:var(--panel); border-inline-start:1px solid var(--line);
+    display:flex; flex-direction:column; box-shadow:-14px 0 40px -30px var(--shadow); z-index:2}
+  .p-head{padding:26px 28px 20px; border-bottom:1px solid var(--line)}
+  .p-head h1{font-size:19px; font-weight:600}
+  .p-head p{font-size:12.5px; color:var(--ink-soft); margin-top:6px; line-height:1.7}
+  .p-body{flex:1; overflow-y:auto; padding:8px 28px 20px}
+  .p-body::-webkit-scrollbar{width:8px}
+  .p-body::-webkit-scrollbar-thumb{background:var(--line); border-radius:8px}
+
+  .sec{padding:20px 0; border-bottom:1px solid var(--line)}
+  .sec:last-child{border-bottom:none}
+  .sec-h{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px}
+  .sec-h .lbl{font-size:11px; letter-spacing:.16em; color:var(--ink-soft); font-weight:600}
+  .sec-h .val{font-size:13px; font-weight:500; color:var(--ink)}
+
+  .swatches{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+  .sw{cursor:pointer; text-align:center}
+  .sw .chip{display:block; width:100%; aspect-ratio:1; border-radius:50%; border:1px solid rgba(0,0,0,.12);
+    box-shadow:inset 0 -6px 14px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.10);
+    transition:transform .18s, box-shadow .18s; position:relative;
+    background-size:180%; background-position:center}
+  .sw.active .chip{transform:scale(1.06)}
+  .sw.active .chip::after{content:""; position:absolute; inset:-5px; border-radius:50%;
+    border:1.5px solid var(--gold)}
+  .sw .nm{display:block; font-size:10.5px; color:var(--ink-soft); margin-top:8px}
+  .sw.active .nm{color:var(--ink); font-weight:500}
+
+  .opts{display:flex; gap:8px}
+  .opt{flex:1; cursor:pointer; border:1px solid var(--line); background:#fff;
+    border-radius:11px; padding:13px 8px 11px; text-align:center; transition:.16s;
+    display:flex; flex-direction:column; align-items:center; gap:9px}
+  .opt:hover{border-color:var(--gold-soft)}
+  .opt.active{border-color:var(--gold); background:#fbf6ec; box-shadow:0 4px 14px -8px var(--shadow)}
+  .opt .ic{width:34px; height:34px; color:var(--ink)}
+  .opt.active .ic{color:var(--gold)}
+  .opt .t{font-size:11.5px; color:var(--ink-soft)}
+  .opt.active .t{color:var(--ink); font-weight:500}
+
+  .p-foot{border-top:1px solid var(--line); padding:18px 28px 22px; background:var(--panel)}
+  .summary{display:flex; flex-wrap:wrap; gap:6px 14px; margin-bottom:14px}
+  .summary .it{font-size:11.5px; color:var(--ink-soft)}
+  .summary .it b{color:var(--ink); font-weight:500}
+  .cta{width:100%; border:none; cursor:pointer; background:var(--ink); color:#f6f1e6;
+    font-family:inherit; font-size:14px; font-weight:500; padding:15px; border-radius:12px;
+    letter-spacing:.02em; transition:.18s}
+  .cta:hover{background:#000}
+  .cta .price{color:var(--gold-soft); margin-inline-start:8px}
+
+  @media (max-width:900px){
+    #app{flex-direction:column}
+    #panel{width:100%; height:52vh; border-inline-start:none; border-top:1px solid var(--line)}
+    #stage{height:48vh}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="canvas"></canvas>
+
+    <div class="topbar">
+      <div class="brand"><span class="fa">بهروز</span><span class="en">BEHROUZ · BESPOKE</span></div>
+      <div class="tagline">دوخت اختصاصی، اندازهٔ شما</div>
+    </div>
+
+    <div class="tools">
+      <div class="tool" id="t-rot" title="چرخش خودکار">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v5h-5"/></svg>
+      </div>
+      <div class="tool" id="t-front" title="نمای روبرو">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8l7-5 7 5v8l-7 5-7-5z"/></svg>
+      </div>
+      <div class="tool" id="t-back" title="نمای پشت">
+        <svg viewBox="0 0 24 24"><path d="M5 8l7-5 7 5v8l-7 5-7-5z"/><path d="M8 11h8"/></svg>
+      </div>
+    </div>
+
+    <div class="hint">برای چرخاندن <b>بکشید</b> · برای بزرگ‌نمایی <b>اسکرول</b> کنید</div>
+
+    <div id="load">
+      <div class="load-in">
+        <div class="mk">BEHROUZ · BESPOKE</div>
+        <div class="bar"><i id="load-bar"></i></div>
+        <div class="st" id="load-st">در حال آماده‌سازی پارچه و نور…</div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="panel">
+    <div class="p-head">
+      <h1>کت و شلوار خود را طراحی کنید</h1>
+      <p>گزینه‌ها را انتخاب کنید تا مدل سه‌بعدی به‌صورت زنده تغییر کند. پارچه و نور از اسکن‌های واقعی است.</p>
+    </div>
+    <div class="p-body" id="pbody"></div>
+    <div class="p-foot">
+      <div class="summary" id="summary"></div>
+      <button class="cta">ذخیرهٔ طرح<span class="price">۳ تکه</span></button>
+    </div>
+  </aside>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+
+/* ══════════════════════════════════════════════════════════════════
+   1 · DATA
+   ══════════════════════════════════════════════════════════════════ */
+const FABRICS = [
+  { id:'charcoal', nm:'ذغالی',   hex:'#3d4048' },
+  { id:'navy',     nm:'سرمه‌ای', hex:'#26324f' },
+  { id:'black',    nm:'مشکی',    hex:'#1f2024' },
+  { id:'graphite', nm:'دودی',    hex:'#5e636e' },
+  { id:'camel',    nm:'شتری',    hex:'#7f5f3b' },
+  { id:'olive',    nm:'زیتونی',  hex:'#52543a' },
+  { id:'burgundy', nm:'زرشکی',   hex:'#4d2833' },
+  { id:'stone',    nm:'سنگی',    hex:'#8d8779' },
+];
+const LAPELS  = [ {id:'notch',nm:'ساده (Notch)'}, {id:'peak',nm:'انگلیسی (Peak)'}, {id:'shawl',nm:'شال (Shawl)'} ];
+const BUTTONS = [ {id:1,nm:'تک‌دکمه'}, {id:2,nm:'دو‌دکمه'}, {id:3,nm:'سه‌دکمه'} ];
+const POCKETS = [ {id:'flap',nm:'دردار'}, {id:'besom',nm:'مخفی'}, {id:'patch',nm:'رودوزی'} ];
+const VENTS   = [ {id:'none',nm:'بدون چاک'}, {id:'center',nm:'تک‌چاک'}, {id:'side',nm:'دوچاک'} ];
+
+const state = { fabric:'charcoal', lapel:'notch', buttons:2, pocket:'flap', vent:'center' };
+const fabHex = () => FABRICS.find(f => f.id === state.fabric).hex;
+
+/* Where the top button sits, per button count — drives the lapel break line. */
+const BREAK_Y = { 1: 1.115, 2: 1.170, 3: 1.245 };
+const breakY  = () => BREAK_Y[state.buttons];
+
+/* ══════════════════════════════════════════════════════════════════
+   2 · MATH
+   ══════════════════════════════════════════════════════════════════ */
+const clamp = (v,a,b) => v < a ? a : v > b ? b : v;
+const lerp  = (a,b,t) => a + (b - a) * t;
+
+/** Catmull-Rom through an irregularly spaced keyframe table. */
+function makeSpline(keys, col){
+  const xs = keys.map(k => k[0]), ys = keys.map(k => k[col]);
+  return function(x){
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[xs.length-1]) return ys[ys.length-1];
+    let i = 0; while (i < xs.length-2 && xs[i+1] < x) i++;
+    const t  = (x - xs[i]) / (xs[i+1] - xs[i]);
+    const p0 = ys[Math.max(i-1,0)], p1 = ys[i], p2 = ys[i+1], p3 = ys[Math.min(i+2, ys.length-1)];
+    const t2 = t*t, t3 = t2*t;
+    return 0.5*((2*p1) + (-p0+p2)*t + (2*p0-5*p1+4*p2-p3)*t2 + (-p0+3*p1-3*p2+p3)*t3);
+  };
+}
+
+/** Deterministic 2-D value noise — used for cloth drape. */
+function hash2(x, y){
+  const s = Math.sin(x*127.1 + y*311.7) * 43758.5453;
+  return s - Math.floor(s);
+}
+function noise2(x, y){
+  const xi = Math.floor(x), yi = Math.floor(y);
+  const xf = x - xi, yf = y - yi;
+  const u = xf*xf*(3-2*xf), v = yf*yf*(3-2*yf);
+  return lerp(lerp(hash2(xi,yi),   hash2(xi+1,yi),   u),
+              lerp(hash2(xi,yi+1), hash2(xi+1,yi+1), u), v) * 2 - 1;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   3 · BODY — superellipse cross-sections stacked by height
+   Columns: y, halfWidth(x), halfDepth(z), superellipse exponent, z-offset
+   ══════════════════════════════════════════════════════════════════ */
+const TORSO = [
+  [0.780, 0.176, 0.128, 2.4, -0.004],  // seat
+  [0.830, 0.180, 0.128, 2.4, -0.002],
+  [0.870, 0.181, 0.126, 2.5,  0.000],  // jacket hem
+  [0.925, 0.174, 0.120, 2.6, -0.002],
+  [0.975, 0.164, 0.113, 2.7, -0.004],
+  [1.025, 0.157, 0.108, 2.8, -0.005],  // waist suppression — the tailored nip
+  [1.080, 0.161, 0.111, 2.7, -0.003],
+  [1.140, 0.171, 0.117, 2.6,  0.001],
+  [1.200, 0.182, 0.124, 2.5,  0.005],
+  [1.260, 0.192, 0.128, 2.5,  0.007],  // chest
+  [1.320, 0.199, 0.129, 2.5,  0.007],
+  [1.372, 0.204, 0.126, 2.6,  0.005],
+  [1.412, 0.207, 0.120, 2.9,  0.002],  // armhole / deltoid
+  [1.442, 0.206, 0.113, 3.4,  0.000],  // shoulder line — boxy, padded
+  [1.464, 0.197, 0.107, 3.6, -0.002],
+  [1.480, 0.171, 0.101, 3.2, -0.004],  // shoulder slope into the neck
+  [1.494, 0.133, 0.093, 2.7, -0.006],
+  [1.506, 0.099, 0.082, 2.3, -0.008],
+  [1.516, 0.079, 0.072, 2.1, -0.009],  // collar opening
+];
+const HEAD = [
+  [1.500, 0.058, 0.057, 2.0, -0.010],  // neck
+  [1.560, 0.055, 0.055, 2.0, -0.008],
+  [1.600, 0.062, 0.064, 2.1, -0.002],
+  [1.640, 0.078, 0.085, 2.2,  0.004],
+  [1.690, 0.092, 0.100, 2.2,  0.006],
+  [1.740, 0.095, 0.101, 2.2,  0.004],
+  [1.785, 0.084, 0.088, 2.2,  0.000],
+  [1.815, 0.061, 0.063, 2.1, -0.004],
+  [1.833, 0.026, 0.027, 2.0, -0.006],
+];
+
+function profile(table){
+  const w = makeSpline(table,1), d = makeSpline(table,2),
+        n = makeSpline(table,3), cz = makeSpline(table,4);
+  return { w, d, n, cz, y0: table[0][0], y1: table[table.length-1][0] };
+}
+const TORSO_P = profile(TORSO);
+const HEAD_P  = profile(HEAD);
+
+/**
+ * Point on a superellipse cross-section.
+ * theta = 0 is centre-front (+Z); theta grows toward +X (the wearer's left as drawn).
+ */
+function ringPoint(P, y, theta, out = new THREE.Vector3()){
+  const w = P.w(y), d = P.d(y), n = P.n(y), cz = P.cz(y);
+  const e  = 2 / n;
+  const st = Math.sin(theta), ct = Math.cos(theta);
+  const x  = w * Math.sign(st) * Math.pow(Math.abs(st), e);
+  const z  = cz + d * Math.sign(ct) * Math.pow(Math.abs(ct), e);
+  return out.set(x, y, z);
+}
+
+/* ---- arc-length parameterisation of a cross-section, cached per height ---- */
+const RING_STEPS = 192;
+const ringCache = new Map();
+function ringTable(P, y){
+  const key = (P === TORSO_P ? 'T' : 'H') + y.toFixed(4);
+  let t = ringCache.get(key);
+  if (t) return t;
+  const th = [], cum = [0];
+  const p = new THREE.Vector3(), q = new THREE.Vector3();
+  ringPoint(P, y, 0, p);
+  for (let i = 0; i <= RING_STEPS; i++){
+    const a = (i / RING_STEPS) * Math.PI * 2;
+    th.push(a);
+    if (i > 0){
+      ringPoint(P, y, a, q);
+      cum.push(cum[i-1] + q.distanceTo(p));
+      p.copy(q);
+    }
+  }
+  t = { th, cum, total: cum[cum.length-1] };
+  ringCache.set(key, t);
+  return t;
+}
+/** Signed arc length s (metres, 0 = centre front) → theta. */
+function sToTheta(P, y, s){
+  const t = ringTable(P, Math.round(y*400)/400);
+  const half = t.total / 2;
+  let d = s;
+  while (d >  half) d -= t.total;
+  while (d < -half) d += t.total;
+  const target = d >= 0 ? d : t.total + d;
+  let lo = 0, hi = t.cum.length - 1;
+  while (lo < hi - 1){
+    const mid = (lo + hi) >> 1;
+    if (t.cum[mid] <= target) lo = mid; else hi = mid;
+  }
+  const span = t.cum[hi] - t.cum[lo] || 1;
+  return lerp(t.th[lo], t.th[hi], (target - t.cum[lo]) / span);
+}
+
+/** Surface point at (height y, arc length s), pushed out along the normal by `off`. */
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d2 = new THREE.Vector3();
+function bodyNormal(P, y, s, out = new THREE.Vector3()){
+  const e = 0.004;
+  ringPoint(P, y, sToTheta(P, y, s + e), _a);
+  ringPoint(P, y, sToTheta(P, y, s - e), _b);
+  const yA = clamp(y + e, P.y0, P.y1), yB = clamp(y - e, P.y0, P.y1);
+  ringPoint(P, yA, sToTheta(P, yA, s), _c);
+  ringPoint(P, yB, sToTheta(P, yB, s), _d2);
+  const du = _a.clone().sub(_b), dv = _c.clone().sub(_d2);
+  out.copy(du).cross(dv).normalize();
+  // orient outward (away from the body axis at that height)
+  if (out.dot(new THREE.Vector3(_a.x, 0, _a.z - P.cz(y))) < 0) out.negate();
+  return out;
+}
+function bodyPoint(P, y, s, off = 0, out = new THREE.Vector3()){
+  ringPoint(P, y, sToTheta(P, y, s), out);
+  if (off !== 0) out.addScaledVector(bodyNormal(P, y, s, _c.clone()), off);
+  return out;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   4 · GEOMETRY BUILDERS
+   ══════════════════════════════════════════════════════════════════ */
+
+/** Grid surface from f(u,v) → Vector3. UVs come from uvFn(u,v) in metres. */
+function surfaceGeom(f, US, VS, { closedU = true, uvFn = null } = {}){
+  const cols = US + 1, rows = VS + 1;
+  const pos = new Float32Array(cols * rows * 3);
+  const uvs = new Float32Array(cols * rows * 2);
+  const p = new THREE.Vector3();
+  let k = 0, m = 0;
+  for (let j = 0; j < rows; j++){
+    const v = j / VS;
+    for (let i = 0; i < cols; i++){
+      const u = i / US;
+      f(closedU && i === US ? 0 : u, v, p);       // weld the seam exactly
+      pos[k++] = p.x; pos[k++] = p.y; pos[k++] = p.z;
+      const t = uvFn ? uvFn(u, v) : [u, v];
+      uvs[m++] = t[0]; uvs[m++] = t[1];
+    }
+  }
+  const idx = [];
+  for (let j = 0; j < VS; j++) for (let i = 0; i < US; i++){
+    const a = j*cols + i, b = a + 1, c = a + cols, d = c + 1;
+    idx.push(a, c, b, b, c, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('uv',       new THREE.BufferAttribute(uvs, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Flip winding if the surface ended up facing inward. */
+function orientOutward(g, centre){
+  const pos = g.attributes.position, nrm = g.attributes.normal;
+  let acc = 0;
+  const step = Math.max(1, Math.floor(pos.count / 60));
+  for (let i = 0; i < pos.count; i += step){
+    acc += nrm.getX(i)*(pos.getX(i)-centre.x)
+         + nrm.getY(i)*(pos.getY(i)-centre.y)
+         + nrm.getZ(i)*(pos.getZ(i)-centre.z);
+  }
+  if (acc < 0){
+    const idx = g.index.array;
+    for (let i = 0; i < idx.length; i += 3){ const t = idx[i+1]; idx[i+1] = idx[i+2]; idx[i+2] = t; }
+    g.index.needsUpdate = true;
+    g.computeVertexNormals();
+  }
+  return g;
+}
+
+/** Split every triangle into 4. Keeps a polygonal outline exact. */
+function subdivide(g, times = 1){
+  for (let pass = 0; pass < times; pass++){
+    const pos = g.attributes.position, idx = g.index.array;
+    const verts = [];
+    for (let i = 0; i < pos.count; i++) verts.push([pos.getX(i), pos.getY(i), pos.getZ(i)]);
+    const mid = new Map(), out = [];
+    const midpoint = (a, b) => {
+      const key = a < b ? a+'_'+b : b+'_'+a;
+      let m = mid.get(key);
+      if (m === undefined){
+        m = verts.length;
+        verts.push([(verts[a][0]+verts[b][0])/2, (verts[a][1]+verts[b][1])/2, (verts[a][2]+verts[b][2])/2]);
+        mid.set(key, m);
+      }
+      return m;
+    };
+    for (let i = 0; i < idx.length; i += 3){
+      const a = idx[i], b = idx[i+1], c = idx[i+2];
+      const ab = midpoint(a,b), bc = midpoint(b,c), ca = midpoint(c,a);
+      out.push(a,ab,ca, ab,b,bc, ca,bc,c, ab,bc,ca);
+    }
+    const arr = new Float32Array(verts.length * 3);
+    verts.forEach((v, i) => { arr[i*3] = v[0]; arr[i*3+1] = v[1]; arr[i*3+2] = v[2]; });
+    const ng = new THREE.BufferGeometry();
+    ng.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+    ng.setIndex(out);
+    g.dispose();
+    g = ng;
+  }
+  return g;
+}
+
+/**
+ * Take a flat outline in (s, y) "unwrapped garment" space, triangulate it,
+ * subdivide, then project every vertex onto the body surface.
+ * This is how lapels, pockets, the shirt and the vest are built — so they
+ * genuinely wrap around the chest instead of floating in front of it.
+ */
+function panelOnBody(shape, { P = TORSO_P, sub = 4, offset = () => 0.004, mirror = false } = {}){
+  let g = new THREE.ShapeGeometry(shape, 24);
+  g = subdivide(g, sub);
+  const pos = g.attributes.position;
+  const uv  = new Float32Array(pos.count * 2);
+  const p   = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++){
+    let s = pos.getX(i); const y = clamp(pos.getY(i), P.y0, P.y1);
+    if (mirror) s = -s;
+    bodyPoint(P, y, s, offset(Math.abs(pos.getX(i)), y), p);
+    pos.setXYZ(i, p.x, p.y, p.z);
+    uv[i*2] = s * UVS; uv[i*2+1] = y * UVS;
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.computeVertexNormals();
+  pos.needsUpdate = true;
+  if (mirror){                                   // mirroring flips handedness
+    const idx = g.index.array;
+    for (let i = 0; i < idx.length; i += 3){ const t = idx[i+1]; idx[i+1] = idx[i+2]; idx[i+2] = t; }
+    g.computeVertexNormals();
+  }
+  return g;
+}
+
+/** Sweep an elliptical section along a 3-D path. Used for sleeves and legs. */
+function sweep(curve, radiusAt, US = 40, VS = 60, flatten = 0.94, uvOff = 0){
+  const T = new THREE.Vector3(), B = new THREE.Vector3(), N = new THREE.Vector3();
+  const A = new THREE.Vector3(0, 0, 1);
+  return surfaceGeom((u, v, out) => {
+    const pt = curve.getPointAt(v);
+    curve.getTangentAt(v, T);
+    B.copy(A).cross(T).normalize();
+    if (B.lengthSq() < 1e-6) B.set(1, 0, 0);
+    N.copy(T).cross(B).normalize();
+    const r = radiusAt(v), a = u * Math.PI * 2;
+    out.copy(pt)
+       .addScaledVector(B, Math.cos(a) * r)
+       .addScaledVector(N, Math.sin(a) * r * flatten);
+  }, US, VS, {
+    uvFn: (u, v) => [u * 0.9 * UVS + uvOff, (1 - v) * curve.getLength() * UVS]
+  });
+}
+
+/** Add gentle drape: displace vertices along their normal with smooth noise. */
+function drape(g, amp = 0.0035, freq = 9){
+  const pos = g.attributes.position, nrm = g.attributes.normal;
+  for (let i = 0; i < pos.count; i++){
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const n = noise2(x*freq + z*freq*0.7, y*freq*1.15) * amp;
+    pos.setXYZ(i, x + nrm.getX(i)*n, y + nrm.getY(i)*n, z + nrm.getZ(i)*n);
+  }
+  pos.needsUpdate = true;
+  g.computeVertexNormals();
+  return g;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   5 · ASSETS
+   ══════════════════════════════════════════════════════════════════ */
+const UVS = 4.6;                                     // fabric tiles per metre
+
+const canvas   = document.getElementById('canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type    = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace  = THREE.SRGBColorSpace;
+renderer.toneMapping       = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const bar = document.getElementById('load-bar'), st = document.getElementById('load-st');
+const manager = new THREE.LoadingManager();
+manager.onProgress = (_, a, b) => { bar.style.width = Math.round(a / b * 92) + '%'; };
+
+const texLoader = new THREE.TextureLoader(manager);
+function fabricSet(name, repeat){
+  const load = (suffix, srgb) => {
+    const t = texLoader.load(`assets/textures/${name}_${suffix}.jpg`);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(repeat, repeat);
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  };
+  return { map: load('diff', true), normalMap: load('nor_gl', false), armMap: load('arm', false) };
+}
+
+let WOOL, SATIN, POPLIN, ENV;
+let woolMean = 0.5;                                  // mean luminance of the wool albedo
+
+/** Measure the albedo's average brightness so colour tints land accurately. */
+function measureMean(tex){
+  const c = document.createElement('canvas'); c.width = c.height = 48;
+  const g = c.getContext('2d', { willReadFrequently:true });
+  g.drawImage(tex.image, 0, 0, 48, 48);
+  const d = g.getImageData(0, 0, 48, 48).data;
+  let sum = 0;
+  for (let i = 0; i < d.length; i += 4) sum += (0.2126*d[i] + 0.7152*d[i+1] + 0.0722*d[i+2]) / 255;
+  return clamp(sum / (d.length / 4), 0.15, 0.95);
+}
+
+function loadAssets(){
+  WOOL   = fabricSet('wool',   1);
+  SATIN  = fabricSet('satin',  1);
+  POPLIN = fabricSet('poplin', 1);
+  return new Promise((resolve, reject) => {
+    let pending = 2;
+    const step = () => { if (--pending === 0) resolve(); };
+    manager.onLoad  = () => { try { woolMean = measureMean(WOOL.map); } catch(e){} step(); };
+    manager.onError = url => reject(new Error('load failed: ' + url));
+    new RGBELoader().load('assets/hdri/brown_photostudio_02.hdr', hdr => {
+      hdr.mapping = THREE.EquirectangularReflectionMapping;
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      ENV = pmrem.fromEquirectangular(hdr).texture;
+      hdr.dispose(); pmrem.dispose();
+      step();
+    }, undefined, reject);
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   6 · SCENE
+   ══════════════════════════════════════════════════════════════════ */
+const scene  = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+camera.position.set(0.55, 1.28, 3.05);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping   = true;
+controls.dampingFactor   = 0.06;
+controls.target.set(0, 1.06, 0);
+controls.minDistance     = 1.2;
+controls.maxDistance     = 5;
+controls.minPolarAngle   = 0.45;
+controls.maxPolarAngle   = Math.PI / 1.85;
+controls.autoRotateSpeed = 0.7;
+
+/* The HDRI does the heavy lifting; these only shape the shadow and the rim. */
+const key = new THREE.DirectionalLight(0xfff2dd, 1.35);
+key.position.set(2.0, 3.4, 2.2);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.near = 0.5; key.shadow.camera.far = 10;
+key.shadow.camera.left = -1.3; key.shadow.camera.right = 1.3;
+key.shadow.camera.top = 2.4;   key.shadow.camera.bottom = -0.4;
+key.shadow.bias = -0.0007; key.shadow.normalBias = 0.012; key.shadow.radius = 4;
+scene.add(key);
+
+const rim = new THREE.DirectionalLight(0xf0f4ff, 0.55);
+rim.position.set(-1.6, 2.4, -2.6);
+scene.add(rim);
+
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(2.6, 64),
+  new THREE.ShadowMaterial({ opacity: 0.22 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* soft contact darkening under the figure */
+const discTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const rg = g.createRadialGradient(128,128,8,128,128,128);
+  rg.addColorStop(0,'rgba(64,52,30,.34)'); rg.addColorStop(0.55,'rgba(64,52,30,.10)');
+  rg.addColorStop(1,'rgba(64,52,30,0)');
+  g.fillStyle = rg; g.fillRect(0,0,256,256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const disc = new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.7),
+  new THREE.MeshBasicMaterial({ map:discTex, transparent:true, depthWrite:false }));
+disc.rotation.x = -Math.PI/2; disc.position.y = 0.003;
+scene.add(disc);
+
+const suit = new THREE.Group();
+scene.add(suit);
+
+/* ══════════════════════════════════════════════════════════════════
+   7 · MATERIALS
+   ══════════════════════════════════════════════════════════════════ */
+let woolMat, lapelMat, trouserMat, shirtMat, vestMat, tieMat, buttonMat, formMat, shoeMat, ventMat;
+
+function cloth(set, opts = {}){
+  const m = new THREE.MeshPhysicalMaterial({
+    map: set.map,
+    normalMap: set.normalMap,
+    normalScale: new THREE.Vector2(opts.nrm ?? 1.0, opts.nrm ?? 1.0),
+    roughnessMap: set.armMap,          // ARM: G = roughness
+    aoMap:        set.armMap,          //      R = ambient occlusion
+    roughness: opts.rough ?? 1.0,
+    metalness: 0,
+    envMapIntensity: opts.env ?? 0.85,
+    sheen: opts.sheen ?? 0.55,
+    sheenRoughness: 0.75,
+    sheenColor: new THREE.Color(0xffffff).multiplyScalar(opts.sheenAmt ?? 0.3),
+    aoMapIntensity: 0.85,
+  });
+  return m;
+}
+
+function buildMaterials(){
+  woolMat    = cloth(WOOL,  { nrm:1.15, rough:0.98, env:0.75, sheen:0.6,  sheenAmt:0.30 });
+  lapelMat   = cloth(SATIN, { nrm:0.55, rough:0.62, env:1.25, sheen:0.85, sheenAmt:0.55 });
+  trouserMat = cloth(WOOL,  { nrm:1.05, rough:1.0,  env:0.70, sheen:0.5,  sheenAmt:0.26 });
+  ventMat    = cloth(WOOL,  { nrm:0.9,  rough:1.0,  env:0.4,  sheen:0.3,  sheenAmt:0.15 });
+  vestMat    = cloth(WOOL,  { nrm:1.0,  rough:0.96, env:0.7,  sheen:0.5,  sheenAmt:0.28 });
+
+  shirtMat = cloth(POPLIN, { nrm:0.8, rough:0.72, env:0.8, sheen:0.7, sheenAmt:0.45 });
+  shirtMat.color.setHex(0xf6f3ec);
+
+  tieMat = cloth(SATIN, { nrm:0.5, rough:0.44, env:1.5, sheen:0.9, sheenAmt:0.6 });
+  tieMat.color.setHex(0x4a2f38);
+
+  buttonMat = new THREE.MeshPhysicalMaterial({
+    color:0x241b15, roughness:0.28, metalness:0, clearcoat:0.85,
+    clearcoatRoughness:0.22, envMapIntensity:1.4 });
+
+  formMat = new THREE.MeshStandardMaterial({
+    color:0xcdc2ab, roughness:0.9, metalness:0, envMapIntensity:0.45 });
+
+  shoeMat = new THREE.MeshPhysicalMaterial({
+    color:0x22160f, roughness:0.3, metalness:0, clearcoat:0.7,
+    clearcoatRoughness:0.2, envMapIntensity:1.2 });
+
+  scene.environment = ENV;
+}
+
+/** Tint every fabric that follows the chosen cloth colour. */
+function applyFabric(){
+  const base = new THREE.Color(fabHex()).convertSRGBToLinear();
+  const k = clamp(1 / woolMean, 1, 2.6);            // undo the albedo's own brightness
+  const tint = (mat, f) => mat.color.copy(base).multiplyScalar(k * f);
+  tint(woolMat,    1.00);
+  tint(trouserMat, 1.00);
+  tint(vestMat,    0.90);
+  tint(ventMat,    0.62);
+  tint(lapelMat,   0.98);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   8 · GARMENT
+   ══════════════════════════════════════════════════════════════════ */
+const mesh = (g, m, shadow = true) => {
+  const o = new THREE.Mesh(g, m);
+  o.castShadow = shadow; o.receiveShadow = shadow;
+  return o;
+};
+
+/* ---------- 8.1 jacket body, trousers, mannequin ---------- */
+function buildStatic(){
+  /* jacket + seat shell: one continuous lofted surface */
+  const HEM = 0.782, TOP = 1.516;
+  let shell = surfaceGeom((u, v, out) => {
+    const y = lerp(HEM, TOP, v);
+    ringPoint(TORSO_P, y, u * Math.PI * 2, out);
+  }, 168, 150, {
+    uvFn: (u, v) => [u * 1.05 * UVS, lerp(HEM, TOP, v) * UVS]
+  });
+  orientOutward(shell, new THREE.Vector3(0, 1.15, 0));
+  drape(shell, 0.0032, 11);
+  suit.add(mesh(shell, woolMat));
+
+  /* mannequin head + neck */
+  let headG = surfaceGeom((u, v, out) => {
+    const y = lerp(HEAD_P.y0, HEAD_P.y1, v);
+    ringPoint(HEAD_P, y, u * Math.PI * 2, out);
+  }, 72, 80, { uvFn: (u,v) => [u, v] });
+  orientOutward(headG, new THREE.Vector3(0, 1.68, 0));
+  suit.add(mesh(headG, formMat));
+
+  /* sleeves */
+  for (const side of [1, -1]){
+    const path = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(side*0.183, 1.428, 0.004),
+      new THREE.Vector3(side*0.208, 1.330, 0.008),
+      new THREE.Vector3(side*0.219, 1.190, 0.006),
+      new THREE.Vector3(side*0.223, 1.060, 0.012),   // elbow
+      new THREE.Vector3(side*0.231, 0.940, 0.034),
+      new THREE.Vector3(side*0.239, 0.836, 0.058),   // cuff
+    ], false, 'catmullrom', 0.4);
+    const rAt = v => lerp(0.088, 0.055, v*v*0.55 + v*0.45) - 0.004*Math.sin(v*Math.PI);
+    let g = sweep(path, rAt, 44, 90, 0.93);
+    orientOutward(g, new THREE.Vector3(side*0.21, 1.13, 0.02));
+    drape(g, 0.0028, 13);
+    suit.add(mesh(g, woolMat));
+
+    /* cuff facing + buttons */
+    const cuffPath = new THREE.CatmullRomCurve3([
+      path.getPointAt(0.925), path.getPointAt(0.985)
+    ]);
+    let cg = sweep(cuffPath, () => 0.0575, 40, 6, 0.93);
+    orientOutward(cg, path.getPointAt(0.95));
+    suit.add(mesh(cg, lapelMat));
+    for (let i = 0; i < 3; i++){
+      const b = mesh(new THREE.SphereGeometry(0.0085, 20, 14), buttonMat);
+      b.scale.z = 0.45;
+      const c = path.getPointAt(0.93 + i*0.022);
+      b.position.set(c.x + side*0.055, c.y, c.z + 0.008);
+      suit.add(b);
+    }
+
+    /* hand */
+    const h = mesh(new THREE.SphereGeometry(0.05, 28, 20), formMat);
+    h.scale.set(0.85, 1.35, 0.72);
+    const w = path.getPointAt(1);
+    h.position.set(w.x + side*0.004, w.y - 0.055, w.z + 0.012);
+    h.rotation.z = side * 0.06;
+    suit.add(h);
+  }
+
+  /* trousers */
+  for (const side of [1, -1]){
+    const path = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(side*0.083, 0.870, 0.000),
+      new THREE.Vector3(side*0.088, 0.740, 0.006),
+      new THREE.Vector3(side*0.092, 0.600, 0.010),
+      new THREE.Vector3(side*0.094, 0.468, 0.006),   // knee
+      new THREE.Vector3(side*0.097, 0.320, -0.002),
+      new THREE.Vector3(side*0.100, 0.170, -0.010),
+      new THREE.Vector3(side*0.102, 0.062, -0.014),  // hem, breaking on the shoe
+    ], false, 'catmullrom', 0.4);
+    const rAt = v => {
+      const base = lerp(0.113, 0.079, Math.pow(v, 0.72));
+      return base + 0.004 * Math.exp(-Math.pow((v - 0.96) / 0.06, 2));   // the break
+    };
+    let g = sweep(path, rAt, 44, 110, 0.95);
+    orientOutward(g, new THREE.Vector3(side*0.09, 0.45, 0));
+    drape(g, 0.0030, 14);
+    suit.add(mesh(g, trouserMat));
+
+    /* front and back creases */
+    for (const cz of [1, -1]){
+      const cg = surfaceGeom((u, v, out) => {
+        const c = path.getPointAt(clamp(v, 0, 1));
+        const r = rAt(v) * 0.95;
+        const a = (u - 0.5) * 0.5;
+        out.set(c.x + Math.sin(a) * r * 0.5,
+                c.y,
+                c.z + cz * (r * 0.98 + Math.cos(a*3) * 0.0022));
+      }, 8, 60, { uvFn:(u,v) => [u*0.4, v*2] });
+      const cm = mesh(cg, trouserMat, false);
+      suit.add(cm);
+    }
+
+    /* shoe */
+    suit.add(mesh(buildShoe(side), shoeMat));
+  }
+}
+
+/** Lofted oxford: cross-sections marching along the length of the foot. */
+function buildShoe(side){
+  const SEC = [
+    // z,      halfWidth, height
+    [-0.078, 0.030, 0.070],
+    [-0.055, 0.040, 0.082],
+    [-0.020, 0.047, 0.086],
+    [ 0.015, 0.049, 0.072],
+    [ 0.050, 0.048, 0.052],
+    [ 0.088, 0.044, 0.036],
+    [ 0.122, 0.036, 0.026],
+    [ 0.148, 0.024, 0.018],
+    [ 0.162, 0.010, 0.012],
+  ];
+  const zs = SEC.map(s => s[0]);
+  const wS = makeSpline(SEC.map(s => [s[0], s[1]]), 1);
+  const hS = makeSpline(SEC.map(s => [s[0], s[2]]), 1);
+  const SOLE = 0.016;
+  const g = surfaceGeom((u, v, out) => {
+    const z = lerp(zs[0], zs[zs.length-1], v);
+    const a = u * Math.PI * 2;
+    const w = wS(z), h = hS(z);
+    // flat-bottomed section: superellipse squashed toward the sole
+    const e = 2 / 3.0;
+    const sa = Math.sin(a), ca = Math.cos(a);
+    out.set(side*0.096 + w * Math.sign(sa) * Math.pow(Math.abs(sa), e),
+            SOLE + h * 0.5 * (1 - Math.sign(ca) * Math.pow(Math.abs(ca), e)),
+            z - 0.012);
+  }, 40, 60, { uvFn:(u,v) => [u, v] });
+  orientOutward(g, new THREE.Vector3(side*0.096, SOLE + 0.04, 0.03));
+  return g;
+}
+
+/* ---------- 8.2 shirt, tie, vest — panels mapped onto the chest ---------- */
+function buildDress(){
+  const g = new THREE.Group();
+
+  /* shirt: a V from the collar down to the break line */
+  const sh = new THREE.Shape();
+  sh.moveTo(-0.062, 1.508);
+  sh.lineTo( 0.062, 1.508);
+  sh.lineTo( 0.040, 1.310);
+  sh.lineTo( 0.014, 1.130);
+  sh.lineTo(-0.014, 1.130);
+  sh.lineTo(-0.040, 1.310);
+  sh.closePath();
+  g.add(mesh(panelOnBody(sh, { sub:4, offset:() => 0.0035 }), shirtMat, false));
+
+  /* collar band, standing slightly proud of the neck */
+  const cl = new THREE.Shape();
+  cl.moveTo(-0.085, 1.522);
+  cl.lineTo( 0.085, 1.522);
+  cl.lineTo( 0.070, 1.470);
+  cl.lineTo(-0.070, 1.470);
+  cl.closePath();
+  g.add(mesh(panelOnBody(cl, { sub:4, offset:(s) => 0.006 + s*0.05 }), shirtMat, false));
+
+  /* tie */
+  const ti = new THREE.Shape();
+  ti.moveTo(-0.019, 1.500);
+  ti.lineTo( 0.019, 1.500);
+  ti.lineTo( 0.014, 1.462);
+  ti.lineTo( 0.026, 1.400);
+  ti.lineTo( 0.030, 1.230);
+  ti.lineTo( 0.000, 1.150);
+  ti.lineTo(-0.030, 1.230);
+  ti.lineTo(-0.026, 1.400);
+  ti.lineTo(-0.014, 1.462);
+  ti.closePath();
+  g.add(mesh(panelOnBody(ti, { sub:4, offset:(s,y) => 0.008 + (y > 1.46 ? 0.006 : 0.002) }), tieMat, false));
+
+  /* waistcoat, visible under the jacket opening */
+  const ve = new THREE.Shape();
+  ve.moveTo(-0.052, 1.290);
+  ve.lineTo( 0.052, 1.290);
+  ve.lineTo( 0.060, 1.060);
+  ve.lineTo( 0.030, 0.960);
+  ve.lineTo( 0.000, 0.930);
+  ve.lineTo(-0.030, 0.960);
+  ve.lineTo(-0.060, 1.060);
+  ve.closePath();
+  g.add(mesh(panelOnBody(ve, { sub:4, offset:() => 0.0055 }), vestMat, false));
+
+  for (let i = 0; i < 4; i++){
+    const y = 1.245 - i*0.072;
+    const b = mesh(new THREE.SphereGeometry(0.0072, 18, 14), buttonMat, false);
+    b.scale.z = 0.5;
+    b.position.copy(bodyPoint(TORSO_P, y, 0, 0.0095));
+    g.add(b);
+  }
+  suit.add(g);
+  return g;
+}
+
+/* ---------- 8.3 rebuildable: lapels, buttons, pockets, vents ---------- */
+let lapelGrp, buttonGrp, pocketGrp, ventGrp;
+const disposeGroup = g => {
+  if (!g) return;
+  suit.remove(g);
+  g.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+};
+
+/** Outline of one lapel + its half of the collar, in (arc length, height). */
+function lapelShape(kind, by){
+  const s = new THREE.Shape();
+  const bx = 0.028;                                   // where the roll meets the button
+  if (kind === 'shawl'){
+    s.moveTo(0.008, 1.520);
+    s.bezierCurveTo(0.060, 1.514, 0.104, 1.470, 0.116, 1.400);
+    s.bezierCurveTo(0.126, 1.330, 0.122, 1.255, 0.098, 1.190);
+    s.bezierCurveTo(0.086, 1.156, 0.060, by + 0.010, bx, by);
+    s.bezierCurveTo(0.024, by + 0.090, 0.018, 1.380, 0.010, 1.470);
+    s.closePath();
+  } else if (kind === 'peak'){
+    s.moveTo(0.008, 1.520);
+    s.lineTo(0.076, 1.506);
+    s.lineTo(0.101, 1.462);                           // collar point
+    s.lineTo(0.080, 1.424);                           // gorge seam
+    s.lineTo(0.156, 1.452);                           // the peak, sweeping up and out
+    s.lineTo(0.134, 1.382);
+    s.lineTo(0.126, 1.292);
+    s.lineTo(0.104, 1.196);
+    s.lineTo(bx, by);
+    s.lineTo(0.022, by + 0.095);
+    s.lineTo(0.014, 1.380);
+    s.lineTo(0.010, 1.470);
+    s.closePath();
+  } else {                                            // notch
+    s.moveTo(0.008, 1.520);
+    s.lineTo(0.074, 1.504);
+    s.lineTo(0.100, 1.458);                           // collar point
+    s.lineTo(0.078, 1.420);                           // notch vertex
+    s.lineTo(0.130, 1.386);                           // lapel point
+    s.lineTo(0.126, 1.300);
+    s.lineTo(0.106, 1.198);
+    s.lineTo(bx, by);
+    s.lineTo(0.022, by + 0.095);
+    s.lineTo(0.014, 1.380);
+    s.lineTo(0.010, 1.470);
+    s.closePath();
+  }
+  return s;
+}
+
+function buildLapels(){
+  disposeGroup(lapelGrp);
+  lapelGrp = new THREE.Group();
+  const shape = lapelShape(state.lapel, breakY());
+
+  /* The lapel rolls: it lifts along the fold line and settles onto the
+     chest at its outer edge — that curve is what reads as a real lapel. */
+  const roll = (s, y) => {
+    const lift = 0.030 * Math.exp(-Math.pow(s / 0.052, 2));
+    const settle = 0.010 * clamp((s - 0.045) / 0.07, 0, 1);
+    const top = clamp((y - 1.30) / 0.20, 0, 1);
+    return 0.011 + lift * (0.55 + 0.45*top) - settle;
+  };
+
+  for (const m of [false, true]){
+    const g = panelOnBody(shape, { sub:5, offset:roll, mirror:m });
+    lapelGrp.add(mesh(g, lapelMat, false));
+    /* under-collar, a touch inboard, so the lapel reads as having thickness */
+    const u = panelOnBody(shape, { sub:4, offset:(s,y) => roll(s,y) - 0.0055, mirror:m });
+    const um = mesh(u, woolMat, false);
+    um.material = woolMat;
+    lapelGrp.add(um);
+  }
+
+  /* collar band wrapping the back of the neck */
+  const band = surfaceGeom((u, v, out) => {
+    const y = lerp(1.462, 1.524, v);
+    const s = lerp(-0.150, 0.150, u);
+    const back = Math.abs(s) > 0.075 ? 1 : 0;
+    bodyPoint(TORSO_P, y, s + Math.sign(s)*0.14*back*0.0, 0.010 + 0.006*v, out);
+  }, 60, 10, { uvFn:(u,v) => [u*0.3*UVS, v*0.06*UVS] });
+  lapelGrp.add(mesh(band, lapelMat, false));
+
+  suit.add(lapelGrp);
+}
+
+function buildButtons(){
+  disposeGroup(buttonGrp);
+  buttonGrp = new THREE.Group();
+  const top = breakY(), gap = 0.105;
+  for (let i = 0; i < state.buttons; i++){
+    const y = top - i*gap;
+    const b = mesh(new THREE.CylinderGeometry(0.0145, 0.0145, 0.004, 26), buttonMat, false);
+    const p = bodyPoint(TORSO_P, y, 0.012, 0.013);
+    const n = bodyNormal(TORSO_P, y, 0.012);
+    b.position.copy(p);
+    b.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), n);
+    buttonGrp.add(b);
+  }
+  suit.add(buttonGrp);
+}
+
+function onePocket(sCentre, y, type, mirror){
+  const g = new THREE.Group();
+  const sgn = mirror ? -1 : 1;
+  const s0 = sCentre;
+  if (type === 'flap'){
+    const sh = new THREE.Shape();
+    sh.moveTo(s0 - 0.060, y + 0.022);
+    sh.lineTo(s0 + 0.062, y + 0.020);
+    sh.lineTo(s0 + 0.060, y - 0.030);
+    sh.lineTo(s0 - 0.058, y - 0.028);
+    sh.closePath();
+    g.add(mesh(panelOnBody(sh, { sub:4, offset:(s,yy) => 0.008 + (y + 0.022 - yy)*0.10, mirror }), woolMat, false));
+    const welt = new THREE.Shape();
+    welt.moveTo(s0 - 0.060, y + 0.030); welt.lineTo(s0 + 0.062, y + 0.028);
+    welt.lineTo(s0 + 0.062, y + 0.020); welt.lineTo(s0 - 0.060, y + 0.022);
+    welt.closePath();
+    g.add(mesh(panelOnBody(welt, { sub:3, offset:() => 0.006, mirror }), lapelMat, false));
+  } else if (type === 'besom'){
+    const sh = new THREE.Shape();
+    sh.moveTo(s0 - 0.058, y + 0.012);
+    sh.lineTo(s0 + 0.060, y + 0.010);
+    sh.lineTo(s0 + 0.060, y - 0.004);
+    sh.lineTo(s0 - 0.058, y - 0.002);
+    sh.closePath();
+    g.add(mesh(panelOnBody(sh, { sub:3, offset:() => 0.0055, mirror }), lapelMat, false));
+  } else {                                            // patch
+    const sh = new THREE.Shape();
+    sh.moveTo(s0 - 0.062, y + 0.038);
+    sh.lineTo(s0 + 0.064, y + 0.036);
+    sh.lineTo(s0 + 0.062, y - 0.048);
+    sh.lineTo(s0 + 0.040, y - 0.064);
+    sh.lineTo(s0 - 0.038, y - 0.062);
+    sh.lineTo(s0 - 0.060, y - 0.046);
+    sh.closePath();
+    g.add(mesh(panelOnBody(sh, { sub:4, offset:() => 0.010, mirror }), woolMat, false));
+    const edge = new THREE.Shape();
+    edge.moveTo(s0 - 0.062, y + 0.038); edge.lineTo(s0 + 0.064, y + 0.036);
+    edge.lineTo(s0 + 0.064, y + 0.026); edge.lineTo(s0 - 0.062, y + 0.028);
+    edge.closePath();
+    g.add(mesh(panelOnBody(edge, { sub:3, offset:() => 0.0115, mirror }), lapelMat, false));
+  }
+  return g;
+}
+
+function buildPockets(){
+  disposeGroup(pocketGrp);
+  pocketGrp = new THREE.Group();
+  pocketGrp.add(onePocket(0.118, 1.010, state.pocket, false));
+  pocketGrp.add(onePocket(0.118, 1.010, state.pocket, true));
+  pocketGrp.add(onePocket(0.108, 1.300, 'besom', false));    // breast welt, always
+  suit.add(pocketGrp);
+}
+
+function buildVents(){
+  disposeGroup(ventGrp);
+  ventGrp = new THREE.Group();
+  const half = ringTable(TORSO_P, 0.95).total / 2;
+  const addVent = sOff => {
+    const s = half + sOff;                            // measured round from centre front
+    const g = surfaceGeom((u, v, out) => {
+      const y = lerp(0.872, 1.115, v);
+      const w = 0.006 * (1 - v*0.25);
+      bodyPoint(TORSO_P, y, s + (u - 0.5) * w * 2, -0.004 - 0.006*(1 - Math.abs(u - 0.5)*2), out);
+    }, 6, 30, { uvFn:(u,v) => [u*0.05*UVS, v*0.25*UVS] });
+    ventGrp.add(mesh(g, ventMat, false));
+  };
+  if (state.vent === 'center') addVent(0);
+  else if (state.vent === 'side'){ addVent(-0.105); addVent(0.105); }
+  suit.add(ventGrp);
+}
+
+function rebuildAll(){ buildLapels(); buildButtons(); buildPockets(); buildVents(); }
+
+/* ══════════════════════════════════════════════════════════════════
+   9 · RENDER LOOP
+   ══════════════════════════════════════════════════════════════════ */
+function resize(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) ||
+      canvas.height !== Math.floor(h * renderer.getPixelRatio())){
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+}
+function tick(){
+  resize();
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   10 · UI
+   ══════════════════════════════════════════════════════════════════ */
+const ICONS = {
+  notch:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6v10l-8 3 4-2 4 3M20 6l8 13-4-2-4 3"/></svg>',
+  peak:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6v9l-9 6 6-1 3 4M20 6l9 15-6-1-3 4"/></svg>',
+  shawl:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6c-8 2-10 9-8 15l8-4M20 6c8 2 10 9 8 15l-8-4"/></svg>',
+  1:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="24" height="26" rx="2"/><circle cx="20" cy="20" r="1.6" fill="currentColor"/></svg>',
+  2:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="24" height="26" rx="2"/><circle cx="20" cy="17" r="1.6" fill="currentColor"/><circle cx="20" cy="25" r="1.6" fill="currentColor"/></svg>',
+  3:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="24" height="26" rx="2"/><circle cx="20" cy="15" r="1.5" fill="currentColor"/><circle cx="20" cy="21" r="1.5" fill="currentColor"/><circle cx="20" cy="27" r="1.5" fill="currentColor"/></svg>',
+  flap:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="12" width="22" height="16" rx="1"/><path d="M9 18h22l-3 4H12z"/></svg>',
+  besom:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="12" width="22" height="16" rx="1"/><path d="M13 20h14"/></svg>',
+  patch:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="11" y="13" width="18" height="15" rx="1.5"/><path d="M11 17h18"/></svg>',
+  none:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8v24M26 8v24"/></svg>',
+  center:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8v24M26 8v24M20 20v12"/></svg>',
+  side:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8v24M26 8v24M16 20v12M24 20v12"/></svg>',
+};
+
+const pbody = document.getElementById('pbody');
+function section(lbl, valId){
+  const s = document.createElement('div'); s.className = 'sec';
+  s.innerHTML = `<div class="sec-h"><span class="lbl">${lbl}</span><span class="val" id="${valId}"></span></div>`;
+  pbody.appendChild(s); return s;
+}
+
+function buildUI(){
+  const fSec = section('پارچه', 'v-fabric');
+  const fWrap = document.createElement('div'); fWrap.className = 'swatches'; fSec.appendChild(fWrap);
+  FABRICS.forEach(f => {
+    const el = document.createElement('div');
+    el.className = 'sw' + (f.id === state.fabric ? ' active' : '');
+    el.innerHTML = `<span class="chip" style="background:${f.hex};background-image:url(assets/textures/wool_diff.jpg);background-blend-mode:overlay"></span><span class="nm">${f.nm}</span>`;
+    el.onclick = () => {
+      state.fabric = f.id; applyFabric();
+      fWrap.querySelectorAll('.sw').forEach(x => x.classList.remove('active'));
+      el.classList.add('active'); refresh();
+    };
+    fWrap.appendChild(el);
+  });
+
+  function optRow(sec, list, cur, onPick){
+    const wrap = document.createElement('div'); wrap.className = 'opts'; sec.appendChild(wrap);
+    list.forEach(o => {
+      const el = document.createElement('div');
+      el.className = 'opt' + (o.id === cur() ? ' active' : '');
+      el.innerHTML = `<span class="ic">${ICONS[o.id]}</span><span class="t">${o.nm}</span>`;
+      el.onclick = () => {
+        onPick(o.id);
+        wrap.querySelectorAll('.opt').forEach(x => x.classList.remove('active'));
+        el.classList.add('active'); refresh();
+      };
+      wrap.appendChild(el);
+    });
+  }
+  optRow(section('فرم یقه','v-lapel'),    LAPELS,  () => state.lapel,   id => { state.lapel = id; buildLapels(); });
+  optRow(section('تعداد دکمه','v-buttons'),BUTTONS, () => state.buttons, id => { state.buttons = id; buildButtons(); buildLapels(); });
+  optRow(section('نوع جیب','v-pocket'),   POCKETS, () => state.pocket,  id => { state.pocket = id; buildPockets(); });
+  optRow(section('چاک پشت','v-vent'),     VENTS,   () => state.vent,    id => { state.vent = id; buildVents(); });
+}
+
+const nm = (list, id) => (list.find(x => x.id === id) || {}).nm ?? id;
+function refresh(){
+  document.getElementById('v-fabric').textContent  = nm(FABRICS, state.fabric);
+  document.getElementById('v-lapel').textContent   = nm(LAPELS,  state.lapel);
+  document.getElementById('v-buttons').textContent = nm(BUTTONS, state.buttons);
+  document.getElementById('v-pocket').textContent  = nm(POCKETS, state.pocket);
+  document.getElementById('v-vent').textContent    = nm(VENTS,   state.vent);
+  document.getElementById('summary').innerHTML =
+    `<span class="it">پارچه <b>${nm(FABRICS,state.fabric)}</b></span>` +
+    `<span class="it">یقه <b>${nm(LAPELS,state.lapel)}</b></span>` +
+    `<span class="it">دکمه <b>${nm(BUTTONS,state.buttons)}</b></span>` +
+    `<span class="it">جیب <b>${nm(POCKETS,state.pocket)}</b></span>` +
+    `<span class="it">چاک <b>${nm(VENTS,state.vent)}</b></span>`;
+}
+
+/* stage tools */
+function flyTo(x, z){
+  const r = camera.position.distanceTo(controls.target);
+  const t = { x, z }, len = Math.hypot(t.x, t.z);
+  camera.position.set(t.x/len*r, controls.target.y + r*0.16, t.z/len*r);
+  controls.update();
+}
+document.getElementById('t-rot').onclick = e => {
+  controls.autoRotate = !controls.autoRotate;
+  e.currentTarget.classList.toggle('on', controls.autoRotate);
+};
+document.getElementById('t-front').onclick = () => flyTo(0.25, 1);
+document.getElementById('t-back').onclick  = () => flyTo(-0.1, -1);
+
+/* ══════════════════════════════════════════════════════════════════
+   11 · BOOT
+   ══════════════════════════════════════════════════════════════════ */
+loadAssets().then(() => {
+  st.textContent = 'دوخت مدل سه‌بعدی…';
+  bar.style.width = '96%';
+  return new Promise(r => requestAnimationFrame(() => r()));
+}).then(() => {
+  buildMaterials();
+  buildStatic();
+  buildDress();
+  rebuildAll();
+  applyFabric();
+  buildUI();
+  refresh();
+  bar.style.width = '100%';
+  tick();
+  setTimeout(() => document.getElementById('load').classList.add('done'), 260);
+}).catch(err => {
+  console.error(err);
+  st.textContent = 'خطا در بارگذاری دارایی‌ها — کنسول را ببینید';
+});
+</script>
+</body>
+</html>
