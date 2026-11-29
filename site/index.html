@@ -35,13 +35,13 @@
     </nav>
 
     <div class="ms-auto flex items-center gap-[clamp(16px,1.8vw,26px)] text-ivory">
-      <a href="#" aria-label="حساب کاربری" class="hidden transition-colors duration-300 hover:text-gold-lit sm:block">
+      <a href="../private-client.html" aria-label="حساب کاربری" class="hidden transition-colors duration-300 hover:text-gold-lit sm:block">
         <svg viewBox="0 0 24 24" class="h-[22px] w-[22px] fill-none stroke-current" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg>
       </a>
-      <a href="#" aria-label="جست‌وجو" class="transition-colors duration-300 hover:text-gold-lit">
+      <a href="../lookbook.html" aria-label="جست‌وجو در مجموعه‌ها" class="transition-colors duration-300 hover:text-gold-lit">
         <svg viewBox="0 0 24 24" class="h-[22px] w-[22px] fill-none stroke-current" stroke-width="1.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
       </a>
-      <a href="#" aria-label="سبد خرید" class="transition-colors duration-300 hover:text-gold-lit">
+      <a href="../lookbook.html" aria-label="فروشگاه" class="transition-colors duration-300 hover:text-gold-lit">
         <svg viewBox="0 0 24 24" class="h-[22px] w-[22px] fill-none stroke-current" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
       </a>
       <button id="menuBtn" type="button" class="cursor-pointer ps-1 transition-colors duration-300 hover:text-gold-lit xl:hidden" aria-label="منو" aria-expanded="false" aria-controls="mnav">
@@ -58,7 +58,7 @@
     <a href="../about.html" class="block border-t border-hair px-5 py-3.5 text-ivory-2 sm:px-10">داستان ما</a>
     <a href="../branches.html" class="block border-t border-hair px-5 py-3.5 text-ivory-2 sm:px-10">شعبه‌ها</a>
     <a href="../contact.html" class="block border-t border-hair px-5 py-3.5 text-ivory-2 sm:px-10">تماس</a>
-    <a href="#" class="block border-t border-hair px-5 py-3.5 text-ivory-2 sm:hidden">حساب کاربری</a>
+    <a href="../private-client.html" class="block border-t border-hair px-5 py-3.5 text-ivory-2 sm:hidden">حساب کاربری</a>
   </nav>
 </header>
 
@@ -95,13 +95,16 @@
         <h1 class="mt-7 text-[clamp(2.6rem,5.4vw,5.2rem)] leading-[1.25] font-medium text-ivory">دوخته‌شده<br>برای یک نفر</h1>
         <p class="mt-6 text-[clamp(1rem,1.3vw,1.2rem)] leading-[2] text-ivory/80">شخصی‌دوزی در یزد و تهران، از الگو تا آخرین پرو.</p>
 
-        <!-- لینک با گوشه‌های قاب -->
-        <a href="../appointment.html" class="group relative mt-10 inline-flex items-center gap-4 px-7 py-3.5 text-[1rem] font-medium text-ivory transition-colors duration-300 hover:text-gold-lit">
+        <!-- CTA اصلی با گوشه‌های قاب + لینک ثانویه -->
+        <div class="mt-10 flex flex-wrap items-center gap-x-9 gap-y-5">
+        <a href="../appointment.html" class="group relative inline-flex items-center gap-4 px-7 py-3.5 text-[1rem] font-medium text-ivory transition-colors duration-300 hover:text-gold-lit">
           <span class="absolute top-0 start-0 h-3.5 w-3.5 border-t border-s border-gold" aria-hidden="true"></span>
           <span class="absolute bottom-0 end-0 h-3.5 w-3.5 border-b border-e border-gold" aria-hidden="true"></span>
-          رزرو وقت مشاوره
+          رزرو جلسهٔ مشاورهٔ اختصاصی
           <svg viewBox="0 0 32 12" class="h-3 w-8 fill-none stroke-current transition-transform duration-300 group-hover:-translate-x-1" stroke-width="1" aria-hidden="true"><path d="M31 6H1M6 1 1 6l5 5"/></svg>
         </a>
+        <a href="#house" class="border-b border-ivory/30 pb-1 text-[.95rem] text-ivory/80 transition-colors duration-300 hover:border-gold hover:text-gold-lit">آشنایی با خانهٔ بهروز</a>
+        </div>
       </div>
 
     </div>
@@ -130,7 +133,7 @@
   <div class="grid grid-cols-2 gap-2.5 md:auto-rows-[clamp(180px,27vw,320px)] md:grid-cols-4 lg:auto-rows-auto lg:grid-cols-[2fr_1fr_1fr_2fr_1fr_1fr] lg:grid-rows-[repeat(2,clamp(200px,19vw,330px))]">
     <a href="../about.html" class="zoom col-span-2 aspect-[4/5] md:aspect-auto md:row-span-2 lg:col-span-1"><img src="https://images.pexels.com/photos/9210389/pexels-photo-9210389.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="مردی با کت و شلوار سه‌تکه در اتاقی با دیوارپوش چوبی" loading="lazy" class="object-[50%_25%]"></a>
     <a href="../lookbook.html" class="zoom aspect-[3/4] md:aspect-auto"><img src="https://images.pexels.com/photos/9199103/pexels-photo-9199103.jpeg?auto=compress&cs=tinysrgb&w=700" alt="کت و شلوار سه‌تکه و کلاه کپ" loading="lazy" class="object-[50%_20%]"></a>
-    <a href="../bespoke.html" class="zoom aspect-[3/4] md:aspect-auto"><img src="https://images.pexels.com/photos/6766284/pexels-photo-6766284.jpeg?auto=compress&cs=tinysrgb&w=900" alt="اندازه‌گیری یقهٔ کت روی مانکن" loading="lazy" class="object-[55%_50%]"></a>
+    <a href="../bespoke.html" class="zoom aspect-[3/4] md:aspect-auto"><img src="https://images.pexels.com/photos/1327446/pexels-photo-1327446.jpeg?auto=compress&cs=tinysrgb&w=900" alt="سرآستین کت سرمه‌ای با دکمه‌سردست" loading="lazy" class="object-[45%_50%]"></a>
     <a href="../bespoke.html" class="zoom aspect-[3/4] md:aspect-auto"><img src="https://images.pexels.com/photos/7998224/pexels-photo-7998224.jpeg?auto=compress&cs=tinysrgb&w=700" alt="قیچی طلایی، متر و سنجاق روی پارچهٔ مشکی" loading="lazy"></a>
     <a href="../bespoke.html" class="zoom aspect-[3/4] md:aspect-auto"><img src="https://images.pexels.com/photos/6765056/pexels-photo-6765056.jpeg?auto=compress&cs=tinysrgb&w=900" alt="استادکار در حال برش پارچه" loading="lazy" class="object-[62%_50%]"></a>
     <a href="../lookbook.html" class="zoom col-span-2 aspect-[4/5] md:aspect-auto md:row-span-2 lg:col-span-1 lg:col-start-4 lg:row-start-1"><img src="https://images.pexels.com/photos/9208216/pexels-photo-9208216.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="مردی با کت و شلوار مشکی کنار پنجره" loading="lazy" class="object-[50%_30%]"></a>
@@ -218,13 +221,105 @@
   </div>
 </section>
 
-<!-- ================= خرید بر اساس دسته‌بندی (الهام از bijan.com) =================
-     عنوان عمودی کنار شبکه (دسکتاپ)، شش کاشی با نام دسته روی عکس، و «مشاهدهٔ همه» پایین. -->
-<section class="border-y border-hair bg-ink py-[clamp(64px,7vw,110px)]" aria-label="خرید بر اساس دسته‌بندی">
+<!-- ================= هنر خیاطی (Our Craftsmanship) =================
+     الهام: Huntsman / Kiton / Cesare Attolini — کلوزآپ‌های بزرگ، شبکهٔ نامتقارن ۱۲ستونه.
+     عکس‌ها نمونه‌اند؛ با عکاسی واقعی کارگاه جایگزین شوند. -->
+<section class="bg-ink-2 py-[clamp(88px,9vw,140px)]" aria-labelledby="craft-title">
+  <div class="wrap">
+    <div class="mb-[clamp(44px,5vw,72px)] grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+      <div>
+        <span class="eyebrow">Our Craftsmanship</span>
+        <h2 id="craft-title" class="mt-6 text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.35] font-semibold">هنر دست،<br>در هر کوک</h2>
+      </div>
+      <p class="max-w-[50ch] text-[1.02rem] leading-[2.1] text-ivory-2 lg:justify-self-end">هر کت در خانهٔ بهروز از ده‌ها ساعت کار دست ساخته می‌شود؛ از نخستین خط گچ روی پارچه تا آخرین کوک سرآستین. این‌ها لحظه‌هایی است که کیفیت در آن شکل می‌گیرد.</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-x-[clamp(12px,1.6vw,24px)] gap-y-10 lg:grid-cols-12 lg:gap-y-14">
+      <!-- ۰۱ برش: بزرگ -->
+      <figure class="col-span-2 lg:col-span-7 lg:row-span-2">
+        <div class="zoom aspect-[4/3] lg:aspect-[7/8]"><img src="https://images.pexels.com/photos/5830661/pexels-photo-5830661.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="برش پارچه با قیچی خیاطی روی میز کار" loading="lazy" class="object-[60%_50%]"></div>
+        <figcaption class="mt-4 flex items-baseline gap-4"><span class="font-la text-[1.2rem] text-gold">01</span><span><b class="block text-[1.05rem] font-semibold">برش پارچه</b><span class="text-[.88rem] text-ivory-2">هر قطعه با قیچی و دست، روی خطوط الگوی اختصاصی بریده می‌شود.</span></span></figcaption>
+      </figure>
+      <!-- ۰۲ اندازه‌گیری -->
+      <figure class="lg:col-span-5">
+        <div class="zoom aspect-[4/5] lg:aspect-[5/4]"><img src="https://images.pexels.com/photos/6766284/pexels-photo-6766284.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="اندازه‌گیری یقهٔ کت روی مانکن با متر" loading="lazy"></div>
+        <figcaption class="mt-4 flex items-baseline gap-4"><span class="font-la text-[1.2rem] text-gold">02</span><span><b class="block text-[1.05rem] font-semibold">اندازه‌گیری</b><span class="text-[.88rem] text-ivory-2">اندازه‌ها روی بدن و روی کت خام، بارها کنترل می‌شود.</span></span></figcaption>
+      </figure>
+      <!-- ۰۳ دوخت دستی -->
+      <figure class="lg:col-span-5">
+        <div class="zoom aspect-[4/5] lg:aspect-[5/4]"><img src="https://images.pexels.com/photos/36356684/pexels-photo-36356684.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="دوخت دستی با سوزن و نخ" loading="lazy"></div>
+        <figcaption class="mt-4 flex items-baseline gap-4"><span class="font-la text-[1.2rem] text-gold">03</span><span><b class="block text-[1.05rem] font-semibold">دوخت دستی</b><span class="text-[.88rem] text-ivory-2">کوک‌هایی که شکل‌گرفتن شانه و یقه را ممکن می‌کنند.</span></span></figcaption>
+      </figure>
+      <!-- ردیف دوم: سه تصویر با ارتفاع‌های متفاوت -->
+      <figure class="lg:col-span-4">
+        <div class="zoom aspect-[4/5]"><img src="https://images.pexels.com/photos/2989594/pexels-photo-2989594.jpeg?auto=compress&cs=tinysrgb&w=900" alt="جزئیات سرآستین کت و دکمه‌سردست" loading="lazy" class="object-[45%_50%]"></div>
+        <figcaption class="mt-4 flex items-baseline gap-4"><span class="font-la text-[1.2rem] text-gold">04</span><span><b class="block text-[1.05rem] font-semibold">یقه و سرآستین</b><span class="text-[.88rem] text-ivory-2">جزئیاتی که از نزدیک دیده می‌شوند و کیفیت را نشان می‌دهند.</span></span></figcaption>
+      </figure>
+      <figure class="lg:col-span-4 lg:mt-24">
+        <div class="zoom aspect-[4/5]"><img src="https://images.pexels.com/photos/6764990/pexels-photo-6764990.jpeg?auto=compress&cs=tinysrgb&w=900" alt="یقهٔ کت با کوک موقت روی مانکن" loading="lazy"></div>
+        <figcaption class="mt-4 flex items-baseline gap-4"><span class="font-la text-[1.2rem] text-gold">05</span><span><b class="block text-[1.05rem] font-semibold">آماده‌سازی کت</b><span class="text-[.88rem] text-ivory-2">لایه‌گذاری و کوک موقت پیش از پرو.</span></span></figcaption>
+      </figure>
+      <figure class="col-span-2 lg:col-span-4">
+        <div class="zoom aspect-[4/3] lg:aspect-[4/5]"><img src="https://images.pexels.com/photos/6765658/pexels-photo-6765658.jpeg?auto=compress&cs=tinysrgb&w=900" alt="پرو و اصلاح کت روی بدن مشتری" loading="lazy" class="object-[35%_50%]"></div>
+        <figcaption class="mt-4 flex items-baseline gap-4"><span class="font-la text-[1.2rem] text-gold">06</span><span><b class="block text-[1.05rem] font-semibold">پرو و اصلاح</b><span class="text-[.88rem] text-ivory-2">هر پرو، فرم لباس را یک قدم به بدن نزدیک‌تر می‌کند.</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= تجربهٔ شخصی‌دوزی (The Bespoke Experience) =================
+     الهام: Huntsman / Anderson & Sheppard — تایم‌لاین افقی با خط طلایی و تصاویر پلکانی. -->
+<section class="py-[clamp(88px,9vw,140px)]" aria-labelledby="exp-title">
+  <div class="wrap">
+    <div class="mx-auto mb-[clamp(48px,6vw,88px)] max-w-[640px] text-center">
+      <span class="eyebrow justify-center before:hidden">The Bespoke Experience</span>
+      <h2 id="exp-title" class="mt-6 text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.35] font-semibold">از نخستین گفت‌وگو<br>تا آخرین پرو</h2>
+      <p class="mt-6 text-[1.02rem] leading-[2.1] text-ivory-2">سفارش یک کت‌وشلوار اختصاصی در چهار مرحله انجام می‌شود و هیچ‌کدام از راه دور نیست.</p>
+    </div>
+
+    <ol class="relative grid gap-14 md:grid-cols-2 lg:grid-cols-4 lg:gap-[clamp(16px,2vw,32px)]">
+      <!-- خط طلایی تایم‌لاین (دسکتاپ) -->
+      <span class="absolute inset-x-0 top-[22px] hidden h-px bg-line lg:block" aria-hidden="true"></span>
+
+      <li class="relative">
+        <span class="relative z-10 flex w-fit items-center gap-4 bg-ink pe-4"><span class="h-[11px] w-[11px] rotate-45 border border-gold bg-ink"></span><span class="font-la text-[2.6rem] leading-none text-gold">01</span></span>
+        <div class="zoom mt-8 aspect-[3/4]"><img src="https://images.unsplash.com/photo-1633655442330-0b44ca0cce9b?auto=format&fit=crop&w=800&h=1060&q=80" alt="دفترچهٔ نمونهٔ پارچه‌ها روی میز مشاوره" loading="lazy"></div>
+        <h3 class="mt-6 text-[1.25rem] font-semibold">مشاوره و انتخاب پارچه</h3>
+        <p class="mt-2 text-[.92rem] leading-[2] text-ivory-2">گفت‌وگو دربارهٔ کاربرد لباس، سبک شما و انتخاب پارچه، آستر و جزئیات.</p>
+      </li>
+      <li class="relative lg:mt-28">
+        <span class="relative z-10 flex w-fit items-center gap-4 bg-ink pe-4 lg:-mt-28 lg:mb-28"><span class="h-[11px] w-[11px] rotate-45 border border-gold bg-ink"></span><span class="font-la text-[2.6rem] leading-none text-gold">02</span></span>
+        <div class="zoom mt-8 aspect-[3/4] lg:mt-0"><img src="https://images.pexels.com/photos/6766375/pexels-photo-6766375.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="خیاط در حال اندازه‌گیری مشتری" loading="lazy" class="object-[62%_50%]"></div>
+        <h3 class="mt-6 text-[1.25rem] font-semibold">اندازه‌گیری اختصاصی</h3>
+        <p class="mt-2 text-[.92rem] leading-[2] text-ivory-2">ثبت دقیق اندازه‌ها و فرم ایستادن، برای کشیدن الگویی که فقط مال شماست.</p>
+      </li>
+      <li class="relative">
+        <span class="relative z-10 flex w-fit items-center gap-4 bg-ink pe-4"><span class="h-[11px] w-[11px] rotate-45 border border-gold bg-ink"></span><span class="font-la text-[2.6rem] leading-none text-gold">03</span></span>
+        <div class="zoom mt-8 aspect-[3/4]"><img src="https://images.pexels.com/photos/7775463/pexels-photo-7775463.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="آماده‌سازی الگوی کاغذی برای برش" loading="lazy"></div>
+        <h3 class="mt-6 text-[1.25rem] font-semibold">طراحی، برش و دوخت</h3>
+        <p class="mt-2 text-[.92rem] leading-[2] text-ivory-2">الگو کشیده و پارچه بریده می‌شود؛ کت خام برای نخستین پرو آماده می‌شود.</p>
+      </li>
+      <li class="relative lg:mt-28">
+        <span class="relative z-10 flex w-fit items-center gap-4 bg-ink pe-4 lg:-mt-28 lg:mb-28"><span class="h-[11px] w-[11px] rotate-45 border border-gold bg-gold"></span><span class="font-la text-[2.6rem] leading-none text-gold">04</span></span>
+        <div class="zoom mt-8 aspect-[3/4] lg:mt-0"><img src="https://images.pexels.com/photos/16795991/pexels-photo-16795991.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="آقایی با کت‌وشلوار سه‌تکهٔ دوخته‌شده" loading="lazy" class="object-[50%_25%]"></div>
+        <h3 class="mt-6 text-[1.25rem] font-semibold">پرو نهایی و تحویل</h3>
+        <p class="mt-2 text-[.92rem] leading-[2] text-ivory-2">آخرین اصلاحات، اتوکاری نهایی و تحویل؛ الگوی شما برای سفارش‌های بعد نگه داشته می‌شود.</p>
+      </li>
+    </ol>
+
+    <div class="mt-[clamp(48px,5vw,72px)] flex justify-center">
+      <a href="../bespoke.html" class="arrow-link">جزئیات فرآیند سفارش
+        <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= مجموعه‌ها / خرید بر اساس دسته‌بندی =================
+     الهام: bijan.com (ساختار) و Brioni / Canali (حس عکس) — عنوان عمودی، شش دسته. -->
+<section class="border-y border-hair bg-ink py-[clamp(88px,9vw,140px)]" aria-label="خرید بر اساس دسته‌بندی">
   <div class="wrap">
     <div class="flex flex-col gap-8 lg:flex-row lg:gap-[clamp(20px,2vw,32px)]">
 
-      <!-- عنوان: دسکتاپ عمودی، موبایل افقی -->
       <h2 dir="ltr" class="flex flex-none items-baseline gap-3 self-start lg:rotate-180 lg:[writing-mode:vertical-rl]">
         <span class="font-la text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none italic text-gold" dir="ltr">Shop by</span>
         <span class="font-la text-[clamp(1.6rem,2.2vw,2.2rem)] leading-none tracking-[.14em] text-ivory uppercase" dir="ltr">Category</span>
@@ -233,61 +328,44 @@
       <div class="flex-1">
         <div class="grid grid-cols-2 gap-[clamp(10px,1.2vw,16px)] md:grid-cols-3">
           <a href="../lookbook.html" class="zoom group aspect-[6/7]">
-            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&h=930&q=80" alt="کت و شلوار سه‌تکهٔ چهارخانه" loading="lazy">
-            <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.8)_0%,rgb(10_17_13/0)_45%)]"></span>
-            <span class="absolute inset-x-0 bottom-0 pb-[clamp(16px,2vw,28px)] text-center text-[clamp(1rem,1.5vw,1.3rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">کت و شلوار</span>
-          </a>
-          <a href="../lookbook.html" class="zoom group aspect-[6/7]">
-            <img src="https://images.pexels.com/photos/8790736/pexels-photo-8790736.jpeg?auto=compress&cs=tinysrgb&w=900" alt="تاکسیدوی مشکی با پاپیون ساتن" loading="lazy" class="object-[50%_40%]">
-            <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.8)_0%,rgb(10_17_13/0)_45%)]"></span>
-            <span class="absolute inset-x-0 bottom-0 pb-[clamp(16px,2vw,28px)] text-center text-[clamp(1rem,1.5vw,1.3rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">تاکسیدو و مجلسی</span>
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&h=930&q=80" alt="کت‌وشلوار سه‌تکهٔ چهارخانه" loading="lazy">
+            <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.82)_0%,rgb(10_17_13/0)_48%)]"></span>
+            <span class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 pb-[clamp(16px,2vw,28px)] text-center"><span class="text-[clamp(1rem,1.5vw,1.3rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">کت‌وشلوار</span><span class="text-[.78rem] text-ivory/70">مشاهده</span></span>
           </a>
           <a href="../lookbook.html" class="zoom group aspect-[6/7]">
             <img src="https://images.pexels.com/photos/29765480/pexels-photo-29765480.jpeg?auto=compress&cs=tinysrgb&w=900" alt="قفسهٔ چوبی پیراهن‌های رسمی تاشده" loading="lazy">
-            <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.8)_0%,rgb(10_17_13/0)_45%)]"></span>
-            <span class="absolute inset-x-0 bottom-0 pb-[clamp(16px,2vw,28px)] text-center text-[clamp(1rem,1.5vw,1.3rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">پیراهن</span>
+            <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.82)_0%,rgb(10_17_13/0)_48%)]"></span>
+            <span class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 pb-[clamp(16px,2vw,28px)] text-center"><span class="text-[clamp(1rem,1.5vw,1.3rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">پیراهن مردانه</span><span class="text-[.78rem] text-ivory/70">مشاهده</span></span>
+          </a>
+          <a href="../lookbook.html" class="zoom group aspect-[6/7]">
+            <img src="https://images.pexels.com/photos/6766243/pexels-photo-6766243.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="جلیقهٔ چهارخانه روی پیراهن آبی روشن" loading="lazy" class="object-[72%_50%]">
+            <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.82)_0%,rgb(10_17_13/0)_48%)]"></span>
+            <span class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 pb-[clamp(16px,2vw,28px)] text-center"><span class="text-[clamp(1rem,1.5vw,1.3rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">جلیقه</span><span class="text-[.78rem] text-ivory/70">مشاهده</span></span>
           </a>
           <a href="../lookbook.html" class="zoom group aspect-[6/7]">
             <img src="https://images.pexels.com/photos/3755706/pexels-photo-3755706.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="کراوات ابریشم طلایی روی مانکن" loading="lazy" class="object-[68%_55%]">
-            <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.8)_0%,rgb(10_17_13/0)_45%)]"></span>
-            <span class="absolute inset-x-0 bottom-0 pb-[clamp(16px,2vw,28px)] text-center text-[clamp(1rem,1.5vw,1.3rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">کراوات و دستمال جیب</span>
+            <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.82)_0%,rgb(10_17_13/0)_48%)]"></span>
+            <span class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 pb-[clamp(16px,2vw,28px)] text-center"><span class="text-[clamp(1rem,1.5vw,1.3rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">کراوات و اکسسوری</span><span class="text-[.78rem] text-ivory/70">مشاهده</span></span>
           </a>
           <a href="../lookbook.html" class="zoom group aspect-[6/7]">
             <img src="https://images.pexels.com/photos/293406/pexels-photo-293406.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="بستن بند کفش آکسفورد چرم قهوه‌ای" loading="lazy" class="object-[62%_50%]">
-            <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.8)_0%,rgb(10_17_13/0)_45%)]"></span>
-            <span class="absolute inset-x-0 bottom-0 pb-[clamp(16px,2vw,28px)] text-center text-[clamp(1rem,1.5vw,1.3rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">کفش دست‌دوز</span>
+            <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.82)_0%,rgb(10_17_13/0)_48%)]"></span>
+            <span class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 pb-[clamp(16px,2vw,28px)] text-center"><span class="text-[clamp(1rem,1.5vw,1.3rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">کفش رسمی</span><span class="text-[.78rem] text-ivory/70">مشاهده</span></span>
           </a>
           <a href="../lookbook.html" class="zoom group aspect-[6/7]">
-            <img src="https://images.pexels.com/photos/5669252/pexels-photo-5669252.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="کراوات، دکمه‌سردست، ساعت و عطر روی میز چوبی" loading="lazy">
-            <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.8)_0%,rgb(10_17_13/0)_45%)]"></span>
-            <span class="absolute inset-x-0 bottom-0 pb-[clamp(16px,2vw,28px)] text-center text-[clamp(1rem,1.5vw,1.3rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">اکسسوری</span>
+            <img src="https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="کیف چرمی دست‌دوز قهوه‌ای" loading="lazy">
+            <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.82)_0%,rgb(10_17_13/0)_48%)]"></span>
+            <span class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 pb-[clamp(16px,2vw,28px)] text-center"><span class="text-[clamp(1rem,1.5vw,1.3rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">محصولات چرمی</span><span class="text-[.78rem] text-ivory/70">مشاهده</span></span>
           </a>
         </div>
 
         <div class="mt-[clamp(20px,2.4vw,32px)] flex justify-end">
-          <a href="../lookbook.html" class="arrow-link text-[.92rem]">مشاهدهٔ همه
+          <a href="../lookbook.html" class="arrow-link text-[.92rem]">مشاهدهٔ همهٔ مجموعه‌ها
             <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
         </div>
       </div>
 
     </div>
-  </div>
-</section>
-
-<!-- ================= بنر ویدیویی کارگاه =================
-     ویدیوی بی‌صدا و حلقه‌ای در پس‌زمینه؛ متن وسط‌چین روی آن.
-     ویدیو: assets/video (نسخهٔ 720p برای موبایل، 1080p برای دسکتاپ، پوستر برای پیش از بارگذاری) -->
-<section class="relative isolate flex h-[clamp(480px,42vw,760px)] items-center justify-center overflow-hidden bg-ink" aria-label="شخصی‌دوزی از ۱۳۴۲">
-  <video class="band-video absolute inset-0 -z-20 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" poster="assets/video/craft-poster.jpg" aria-hidden="true">
-    <source src="assets/video/craft-720.mp4" type="video/mp4" media="(max-width: 900px)">
-    <source src="assets/video/craft-1080.mp4" type="video/mp4">
-  </video>
-  <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgb(10_17_13/.32)_0%,rgb(10_17_13/.5)_60%,rgb(10_17_13/.72)_100%)]"></div>
-
-  <div class="wrap text-center">
-    <p class="text-[.85rem] font-medium tracking-wide text-ivory/90">یزد <span class="mx-3 text-gold">|</span> تهران</p>
-    <h2 class="mt-5 text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.35] font-medium text-ivory">شخصی‌دوزی از ۱۳۴۲</h2>
-    <a href="../bespoke.html" class="mt-9 inline-block border border-ivory/70 px-10 py-3.5 text-[.95rem] font-medium text-ivory transition-colors duration-300 ease-lux hover:border-gold hover:text-gold-lit">بیشتر بدانید</a>
   </div>
 </section>
 
@@ -305,41 +383,162 @@
 
     <div class="grid grid-cols-2 gap-x-[clamp(12px,1.6vw,24px)] gap-y-10 lg:grid-cols-4">
       <article class="relative">
-        <a href="#" class="zoom aspect-[4/5]"><img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=875" alt="کفش آکسفورد چرم قهوه‌ای روی میز چوبی" loading="lazy"></a>
+        <a href="../lookbook.html" class="zoom aspect-[4/5]"><img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=875" alt="کفش آکسفورد چرم قهوه‌ای روی میز چوبی" loading="lazy"></a>
         <button type="button" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="false" class="fav absolute end-3 top-3 grid h-9 w-9 cursor-pointer place-items-center text-ivory transition-colors duration-300 hover:text-gold-lit aria-pressed:text-gold">
           <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.4" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
         </button>
-        <h3 class="mt-4 text-center text-[.98rem] font-semibold"><a href="#" class="transition-colors duration-300 hover:text-gold-lit">آکسفورد قهوه‌ای</a></h3>
+        <h3 class="mt-4 text-center text-[.98rem] font-semibold"><a href="../lookbook.html" class="transition-colors duration-300 hover:text-gold-lit">آکسفورد قهوه‌ای</a></h3>
         <p class="mt-0.5 text-center text-[.86rem] text-ivory-2">۱۸٬۵۰۰٬۰۰۰ تومان</p>
       </article>
 
       <article class="relative">
-        <a href="#" class="zoom aspect-[4/5]"><img src="https://images.pexels.com/photos/292999/pexels-photo-292999.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=875" alt="کفش رسمی چرم مشکی" loading="lazy"></a>
+        <a href="../lookbook.html" class="zoom aspect-[4/5]"><img src="https://images.pexels.com/photos/292999/pexels-photo-292999.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=875" alt="کفش رسمی چرم مشکی" loading="lazy"></a>
         <button type="button" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="false" class="fav absolute end-3 top-3 grid h-9 w-9 cursor-pointer place-items-center text-ink transition-colors duration-300 hover:text-gold aria-pressed:text-gold">
           <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.4" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
         </button>
-        <h3 class="mt-4 text-center text-[.98rem] font-semibold"><a href="#" class="transition-colors duration-300 hover:text-gold-lit">دربی مشکی</a></h3>
+        <h3 class="mt-4 text-center text-[.98rem] font-semibold"><a href="../lookbook.html" class="transition-colors duration-300 hover:text-gold-lit">دربی مشکی</a></h3>
         <p class="mt-0.5 text-center text-[.86rem] text-ivory-2">۱۶٬۹۰۰٬۰۰۰ تومان</p>
       </article>
 
       <article class="relative">
-        <a href="#" class="zoom aspect-[4/5]"><img src="https://images.pexels.com/photos/45055/pexels-photo-45055.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=875" alt="کراوات ابریشم آبی با طرح ریز" loading="lazy"></a>
+        <a href="../lookbook.html" class="zoom aspect-[4/5]"><img src="https://images.pexels.com/photos/45055/pexels-photo-45055.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=875" alt="کراوات ابریشم آبی با طرح ریز" loading="lazy"></a>
         <button type="button" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="false" class="fav absolute end-3 top-3 grid h-9 w-9 cursor-pointer place-items-center text-ink transition-colors duration-300 hover:text-gold aria-pressed:text-gold">
           <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.4" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
         </button>
-        <h3 class="mt-4 text-center text-[.98rem] font-semibold"><a href="#" class="transition-colors duration-300 hover:text-gold-lit">کراوات ابریشم</a></h3>
+        <h3 class="mt-4 text-center text-[.98rem] font-semibold"><a href="../lookbook.html" class="transition-colors duration-300 hover:text-gold-lit">کراوات ابریشم</a></h3>
         <p class="mt-0.5 text-center text-[.86rem] text-ivory-2">۴٬۲۰۰٬۰۰۰ تومان</p>
       </article>
 
       <article class="relative">
-        <a href="#" class="zoom aspect-[4/5]"><img src="https://images.pexels.com/photos/1342609/pexels-photo-1342609.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=875" alt="دستمال جیب ابریشمی روی کت قهوه‌ای" loading="lazy"></a>
+        <a href="../lookbook.html" class="zoom aspect-[4/5]"><img src="https://images.pexels.com/photos/1342609/pexels-photo-1342609.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=875" alt="دستمال جیب ابریشمی روی کت قهوه‌ای" loading="lazy"></a>
         <button type="button" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="false" class="fav absolute end-3 top-3 grid h-9 w-9 cursor-pointer place-items-center text-ivory transition-colors duration-300 hover:text-gold-lit aria-pressed:text-gold">
           <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.4" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
         </button>
-        <h3 class="mt-4 text-center text-[.98rem] font-semibold"><a href="#" class="transition-colors duration-300 hover:text-gold-lit">دستمال جیب ابریشمی</a></h3>
+        <h3 class="mt-4 text-center text-[.98rem] font-semibold"><a href="../lookbook.html" class="transition-colors duration-300 hover:text-gold-lit">دستمال جیب ابریشمی</a></h3>
         <p class="mt-0.5 text-center text-[.86rem] text-ivory-2">۲٬۸۰۰٬۰۰۰ تومان</p>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ================= انتخاب پارچه (Fabric Selection) =================
+     الهام: Loro Piana / Kiton — پنل‌های بلند و عمودی مثل توپ‌های پارچهٔ آویزان، با متن کم.
+     توجه: نام و ویژگی‌ها عمومی‌اند (نوع پارچه، نه برند یا کارخانه) و باید با مجموعهٔ واقعی
+     پارچه‌های خانهٔ بهروز جایگزین شوند. -->
+<section class="border-y border-hair bg-ink-2 py-[clamp(88px,9vw,140px)]" aria-labelledby="fabric-title">
+  <div class="wrap grid gap-12 lg:grid-cols-[30%_1fr] lg:gap-[clamp(40px,5vw,88px)]">
+    <div class="flex flex-col justify-center">
+      <span class="eyebrow">Fabric Selection</span>
+      <h2 id="fabric-title" class="mt-6 text-[clamp(2rem,3.4vw,3rem)] leading-[1.35] font-semibold">پارچه،<br>نخستین انتخاب</h2>
+      <p class="mt-6 text-[1.02rem] leading-[2.1] text-ivory-2">پیش از هر برش، پارچه را باید دید و لمس کرد. در جلسهٔ مشاوره، نمونه‌ها کنار هم روی میز قرار می‌گیرند تا بافت، وزن و رنگ را از نزدیک انتخاب کنید.</p>
+      <a href="../fabrics.html" class="arrow-link mt-10">مشاهدهٔ مجموعهٔ پارچه‌ها
+        <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
+    </div>
+
+    <ul class="grid grid-cols-2 gap-[clamp(8px,1vw,14px)] md:grid-cols-4">
+      <li>
+        <a href="../fabrics.html" class="zoom group aspect-[1/2] md:aspect-[1/2.4]">
+          <img src="fabric/wool.jpg" alt="بافت نزدیک پشم فاستونی زغالی" loading="lazy">
+          <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.9)_0%,rgb(10_17_13/0)_50%)]"></span>
+          <span class="absolute inset-x-0 bottom-0 p-[clamp(14px,1.6vw,22px)]">
+            <span class="block truncate font-la text-[.7rem] tracking-[.1em] text-gold uppercase" dir="ltr">Worsted Wool</span>
+            <b class="mt-1 block text-[1.05rem] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">پشم فاستونی</b>
+            <span class="mt-1 block text-[.8rem] leading-[1.8] text-ivory-2">بافت ظریف و خوش‌فرم؛ کت‌وشلوار رسمی</span>
+          </span>
+        </a>
+      </li>
+      <li class="md:mt-16">
+        <a href="../fabrics.html" class="zoom group aspect-[1/2] md:aspect-[1/2.4]">
+          <img src="https://images.pexels.com/photos/6634274/pexels-photo-6634274.jpeg?auto=compress&cs=tinysrgb&w=700" alt="بافت نزدیک فلانل پشمی" loading="lazy">
+          <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.9)_0%,rgb(10_17_13/0)_50%)]"></span>
+          <span class="absolute inset-x-0 bottom-0 p-[clamp(14px,1.6vw,22px)]">
+            <span class="block truncate font-la text-[.7rem] tracking-[.1em] text-gold uppercase" dir="ltr">Flannel</span>
+            <b class="mt-1 block text-[1.05rem] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">فلانل پشمی</b>
+            <span class="mt-1 block text-[.8rem] leading-[1.8] text-ivory-2">سطح نرم و گرم؛ فصل سرد</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="../fabrics.html" class="zoom group aspect-[1/2] md:aspect-[1/2.4]">
+          <img src="https://images.unsplash.com/photo-1705493254146-710211d851fa?auto=format&fit=crop&w=700&h=1600&q=80" alt="بافت نزدیک کشمیر شتری" loading="lazy">
+          <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.9)_0%,rgb(10_17_13/0)_50%)]"></span>
+          <span class="absolute inset-x-0 bottom-0 p-[clamp(14px,1.6vw,22px)]">
+            <span class="block truncate font-la text-[.7rem] tracking-[.1em] text-gold uppercase" dir="ltr">Cashmere</span>
+            <b class="mt-1 block text-[1.05rem] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">کشمیر</b>
+            <span class="mt-1 block text-[.8rem] leading-[1.8] text-ivory-2">نرم و سبک با درخشش ملایم؛ پالتو و کت</span>
+          </span>
+        </a>
+      </li>
+      <li class="md:mt-16">
+        <a href="../fabrics.html" class="zoom group aspect-[1/2] md:aspect-[1/2.4]">
+          <img src="https://images.pexels.com/photos/10992768/pexels-photo-10992768.jpeg?auto=compress&cs=tinysrgb&w=900" alt="بافت نزدیک پارچهٔ کتان روشن" loading="lazy">
+          <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.9)_0%,rgb(10_17_13/0)_50%)]"></span>
+          <span class="absolute inset-x-0 bottom-0 p-[clamp(14px,1.6vw,22px)]">
+            <span class="block truncate font-la text-[.7rem] tracking-[.1em] text-gold uppercase" dir="ltr">Linen</span>
+            <b class="mt-1 block text-[1.05rem] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">کتان</b>
+            <span class="mt-1 block text-[.8rem] leading-[1.8] text-ivory-2">خنک و تنفس‌پذیر؛ فصل گرم</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= میراث برند (Our Heritage) =================
+     ادامهٔ بنر ویدیویی «شخصی‌دوزی از ۱۳۴۲» — الهام: Henry Poole / Huntsman / Purple Label.
+     ویدیوی کارگاه در پس‌زمینه، عدد ۱۳۴۲ بسیار بزرگ، تیتر و متن کوتاه.
+     جای تصاویر آرشیوی: در صورت وجود عکس قدیمی، در ستون چپ کنار متن قرار گیرد. -->
+<section class="relative isolate overflow-hidden bg-ink" aria-labelledby="heritage-title">
+  <video class="band-video absolute inset-0 -z-20 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" poster="assets/video/craft-poster.jpg" aria-hidden="true">
+    <source src="assets/video/craft-720.mp4" type="video/mp4" media="(max-width: 900px)">
+    <source src="assets/video/craft-1080.mp4" type="video/mp4">
+  </video>
+  <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_left,rgb(10_17_13/.88)_0%,rgb(10_17_13/.7)_45%,rgb(10_17_13/.45)_100%)] max-lg:bg-[rgb(10_17_13/.72)]"></div>
+
+  <div class="wrap grid min-h-[clamp(560px,48vw,820px)] items-center gap-10 py-[clamp(88px,9vw,140px)] lg:grid-cols-[1.15fr_.85fr]">
+    <div>
+      <span class="eyebrow">Our Heritage · Yazd — Tehran</span>
+      <p class="mt-8 text-right font-la text-[clamp(5.5rem,13vw,12rem)] leading-[.85] font-normal text-gold" dir="ltr" aria-hidden="true">1342</p>
+      <h2 id="heritage-title" class="mt-8 text-[clamp(1.9rem,3.2vw,2.9rem)] leading-[1.4] font-semibold">شخصی‌دوزی از ۱۳۴۲</h2>
+    </div>
+    <div class="lg:border-s lg:border-gold/40 lg:ps-[clamp(28px,3vw,48px)]">
+      <p class="text-[clamp(1.02rem,1.3vw,1.15rem)] leading-[2.15] text-ivory/85">سه نسل شخصی‌دوزی در یزد و تهران. آنچه از نسلی به نسل دیگر رسیده، فقط یک حرفه نیست؛ دقتی است که در هر الگو، هر برش و هر کوک دست تکرار می‌شود.</p>
+      <a href="../about.html" class="mt-10 inline-block border border-ivory/70 px-9 py-3.5 text-[.95rem] font-medium text-ivory transition-colors duration-300 ease-lux hover:border-gold hover:text-gold-lit">تاریخچهٔ خانهٔ بهروز</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= تجربهٔ مشتریان (Client Experience) =================
+     الهام: Brioni / Huntsman — یک روایت برجسته، بدون اسلایدر.
+     جای‌نگه‌دار: هیچ نظر یا نامی ساخته نشده. پس از تأیید مجموعه، عکس مشتری، متن نظر،
+     نام و توضیح سفارش را جایگزین کنید. -->
+<section class="py-[clamp(88px,9vw,140px)]" aria-labelledby="clients-title">
+  <div class="wrap">
+    <div class="mb-[clamp(40px,5vw,64px)] flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <span class="eyebrow">Client Experience</span>
+        <h2 id="clients-title" class="mt-6 text-[clamp(2rem,3.4vw,3rem)] leading-[1.35] font-semibold">روایت مشتریان</h2>
+      </div>
+      <a href="../clients.html" class="arrow-link">مشتریان خانهٔ بهروز
+        <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
+    </div>
+
+    <figure class="grid items-center gap-10 border-y border-hair py-[clamp(32px,4vw,56px)] lg:grid-cols-[.8fr_1.2fr] lg:gap-[clamp(40px,5vw,88px)]">
+      <!-- جای تصویر مشتری -->
+      <div class="relative flex aspect-[4/5] items-center justify-center overflow-hidden border border-hair bg-ink-2 max-lg:max-w-[420px]">
+        <img src="brand/emblem.png" alt="" width="450" height="435" class="w-24 opacity-15" aria-hidden="true">
+        <span class="absolute inset-x-0 bottom-0 p-5 text-center text-[.8rem] text-ivory-3">جای تصویر مشتری با کت‌وشلوار اختصاصی</span>
+      </div>
+      <div>
+        <span class="font-la text-[5rem] leading-[.6] text-gold" aria-hidden="true">“</span>
+        <blockquote class="mt-4 text-[clamp(1.3rem,2.2vw,1.9rem)] leading-[1.9] font-medium text-ivory/55">جای نقل‌قول مشتری؛ این متن پس از تأیید خانهٔ بهروز با نظر واقعی یکی از مشتریان جایگزین می‌شود.</blockquote>
+        <figcaption class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[.9rem]">
+          <b class="font-semibold text-ivory/70">نام مشتری (با اجازهٔ او)</b>
+          <span class="h-4 w-px bg-hair"></span>
+          <span class="text-ivory-3">توضیح کوتاه سفارش، مثلاً کت‌وشلوار سه‌تکه</span>
+        </figcaption>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -357,60 +556,109 @@
     <ul dir="ltr" class="grid grid-cols-2 items-center gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
 
       <li class="flex justify-center">
-        <a href="#" aria-label="Aurelian Hotels" class="text-ivory/50 transition-colors duration-300 hover:text-ivory/90">
+        <span role="img" aria-label="Aurelian Hotels" class="inline-block text-ivory/50 transition-colors duration-300 hover:text-ivory/90">
           <svg viewBox="0 0 170 110" class="h-[clamp(64px,6vw,92px)] w-auto" fill="none" stroke="currentColor" aria-hidden="true">
             <ellipse cx="85" cy="55" rx="82" ry="52" stroke-width="1.6"/>
             <ellipse cx="85" cy="55" rx="76" ry="46" stroke-width=".8"/>
             <path d="M52 52h66M56 52v-8h58v8M60 44l25-14 25 14M62 52v22M72 52v22M82 52v22M92 52v22M102 52v22M112 52v22M54 74h62" stroke-width="1.4"/>
             <text x="85" y="88" fill="currentColor" stroke="none" text-anchor="middle" font-family="Cormorant,Georgia,serif" font-size="9" letter-spacing="2">AURELIAN HOTELS</text>
           </svg>
-        </a>
+        </span>
       </li>
 
       <li class="flex justify-center">
-        <a href="#" aria-label="Maison Varenne" class="text-ivory/50 transition-colors duration-300 hover:text-ivory/90">
+        <span role="img" aria-label="Maison Varenne" class="inline-block text-ivory/50 transition-colors duration-300 hover:text-ivory/90">
           <svg viewBox="0 0 210 50" class="h-[clamp(28px,2.6vw,38px)] w-auto" fill="none" stroke="currentColor" aria-hidden="true">
             <rect x="2" y="5" width="28" height="40" stroke-width="1.6"/>
             <rect x="6" y="9" width="20" height="32" stroke-width=".8"/>
             <text x="16" y="31" fill="currentColor" stroke="none" text-anchor="middle" font-family="Cormorant,Georgia,serif" font-size="16" font-weight="700">MV</text>
             <text x="42" y="33" fill="currentColor" stroke="none" font-family="Cormorant,Georgia,serif" font-size="24" font-weight="600">Maison Varenne</text>
           </svg>
-        </a>
+        </span>
       </li>
 
       <li class="flex justify-center">
-        <a href="#" aria-label="Castellan" class="text-ivory/50 transition-colors duration-300 hover:text-ivory/90">
+        <span role="img" aria-label="Castellan" class="inline-block text-ivory/50 transition-colors duration-300 hover:text-ivory/90">
           <svg viewBox="0 0 190 96" class="h-[clamp(56px,5.4vw,84px)] w-auto" fill="none" stroke="currentColor" aria-hidden="true">
             <ellipse cx="95" cy="48" rx="91" ry="44" stroke-width="2"/>
             <ellipse cx="95" cy="48" rx="84" ry="37" stroke-width="1" stroke-dasharray="1.5 4" stroke-linecap="round"/>
             <path d="M88 14h14M95 14v10" stroke-width="2"/>
             <text x="95" y="62" fill="currentColor" stroke="none" text-anchor="middle" font-family="Cormorant,Georgia,serif" font-size="27" font-weight="700" letter-spacing="2">CASTELLAN</text>
           </svg>
-        </a>
+        </span>
       </li>
 
       <li class="flex justify-center">
-        <a href="#" aria-label="Northgate" class="text-ivory/50 transition-colors duration-300 hover:text-ivory/90">
+        <span role="img" aria-label="Northgate" class="inline-block text-ivory/50 transition-colors duration-300 hover:text-ivory/90">
           <svg viewBox="0 0 120 110" class="h-[clamp(64px,6vw,92px)] w-auto" fill="none" stroke="currentColor" aria-hidden="true">
             <path d="M38 8h44v34c0 18-10 28-22 34C48 70 38 60 38 42z" stroke-width="1.8"/>
             <path d="M50 54V24l20 30V24" stroke-width="2.4" stroke-linejoin="round"/>
             <text x="60" y="102" fill="currentColor" stroke="none" text-anchor="middle" font-family="Cormorant,Georgia,serif" font-size="17" font-weight="700" font-style="italic">Northgate</text>
           </svg>
-        </a>
+        </span>
       </li>
 
       <li class="flex justify-center max-sm:col-span-2">
-        <a href="#" aria-label="Astoria Motors" class="text-ivory/50 transition-colors duration-300 hover:text-ivory/90">
+        <span role="img" aria-label="Astoria Motors" class="inline-block text-ivory/50 transition-colors duration-300 hover:text-ivory/90">
           <svg viewBox="0 0 200 90" class="h-[clamp(52px,5vw,76px)] w-auto" fill="none" stroke="currentColor" aria-hidden="true">
             <path d="M8 18c30 2 58 6 74 14M14 26c26 2 50 6 66 12M22 34c20 2 40 5 56 10M192 18c-30 2-58 6-74 14M186 26c-26 2-50 6-66 12M178 34c-20 2-40 5-56 10" stroke-width="1.4" stroke-linecap="round"/>
             <rect x="74" y="24" width="52" height="16" stroke-width="1.4"/>
             <text x="100" y="35.5" fill="currentColor" stroke="none" text-anchor="middle" font-family="Cormorant,Georgia,serif" font-size="8" letter-spacing="1.5">ASTORIA</text>
             <text x="100" y="76" fill="currentColor" stroke="none" text-anchor="middle" font-family="Cormorant,Georgia,serif" font-size="17" font-weight="600" letter-spacing="1.5">ASTORIA MOTORS</text>
           </svg>
-        </a>
+        </span>
       </li>
 
     </ul>
+  </div>
+</section>
+
+<!-- ================= مجله و استایل (Journal) =================
+     الهام: مجلات مد لوکس — یک مقالهٔ شاخص بزرگ و دو مقالهٔ کناری. -->
+<section class="border-t border-hair py-[clamp(88px,9vw,140px)]" aria-labelledby="journal-title">
+  <div class="wrap">
+    <div class="mb-[clamp(40px,5vw,64px)] flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <span class="eyebrow">The Journal</span>
+        <h2 id="journal-title" class="mt-6 text-[clamp(2rem,3.4vw,3rem)] leading-[1.35] font-semibold">مجلهٔ بهروز</h2>
+      </div>
+      <a href="../journal.html" class="arrow-link">همهٔ مقاله‌ها
+        <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
+    </div>
+
+    <div class="grid gap-x-[clamp(20px,3vw,48px)] gap-y-12 lg:grid-cols-[1.3fr_1fr]">
+      <article>
+        <a href="../journal-post.html" class="group block">
+          <span class="zoom aspect-[16/11]"><img src="https://images.unsplash.com/photo-1546572797-e8c933a75a1f?auto=format&fit=crop&w=1400&h=960&q=80" alt="مردی با کت‌وشلوار تیره و کراوات" loading="lazy"></span>
+          <span class="mt-6 block text-[.8rem] text-gold">راهنمای سبک</span>
+          <h3 class="mt-2 text-[clamp(1.35rem,2vw,1.8rem)] leading-[1.5] font-semibold transition-colors duration-300 group-hover:text-gold-lit">راهنمای انتخاب کت‌وشلوار برای هر موقعیت</h3>
+          <p class="mt-3 max-w-[56ch] text-[.95rem] leading-[2] text-ivory-2">از جلسهٔ کاری تا مراسم شب؛ رنگ، بافت و برش مناسب هر موقعیت را چطور انتخاب کنیم.</p>
+        </a>
+      </article>
+
+      <div class="grid content-start gap-12">
+        <article>
+          <a href="../journal-post.html" class="group grid grid-cols-[42%_1fr] items-center gap-5">
+            <span class="zoom aspect-[4/5]"><img src="https://images.unsplash.com/photo-1611007725135-21ca8d0d5357?auto=format&fit=crop&w=600&h=750&q=80" alt="بافت نزدیک پارچهٔ پشمی" loading="lazy"></span>
+            <span>
+              <span class="block text-[.8rem] text-gold">پارچه</span>
+              <h3 class="mt-2 text-[1.12rem] leading-[1.6] font-semibold transition-colors duration-300 group-hover:text-gold-lit">راهنمای انتخاب پارچه: وزن، بافت و فصل</h3>
+              <span class="mt-4 inline-flex items-center gap-3 text-[.85rem] text-ivory-2">مطالعه<svg viewBox="0 0 32 12" class="h-3 w-6 fill-none stroke-current" stroke-width="1" aria-hidden="true"><path d="M31 6H1M6 1 1 6l5 5"/></svg></span>
+            </span>
+          </a>
+        </article>
+        <article class="border-t border-hair pt-12">
+          <a href="../journal-post.html" class="group grid grid-cols-[42%_1fr] items-center gap-5">
+            <span class="zoom aspect-[4/5]"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&h=750&q=80&crop=top" alt="کت‌وشلوار سرمه‌ای با کراوات زرشکی" loading="lazy"></span>
+            <span>
+              <span class="block text-[.8rem] text-gold">شخصی‌دوزی</span>
+              <h3 class="mt-2 text-[1.12rem] leading-[1.6] font-semibold transition-colors duration-300 group-hover:text-gold-lit">کت‌وشلوار آماده یا شخصی‌دوزی؛ تفاوت در چیست؟</h3>
+              <span class="mt-4 inline-flex items-center gap-3 text-[.85rem] text-ivory-2">مطالعه<svg viewBox="0 0 32 12" class="h-3 w-6 fill-none stroke-current" stroke-width="1" aria-hidden="true"><path d="M31 6H1M6 1 1 6l5 5"/></svg></span>
+            </span>
+          </a>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -429,17 +677,17 @@
         </span>
       </a>
 
-      <a href="../journal.html" class="zoom group aspect-[4/5] md:aspect-[7/10]">
+      <a href="../branches.html" class="zoom group aspect-[4/5] md:aspect-[7/10]">
         <img src="https://images.pexels.com/photos/34002046/pexels-photo-34002046.jpeg?auto=compress&cs=tinysrgb&w=1100&h=1570&fit=crop" alt="مردی با کت و شلوار مشکی روی مبل در نور گرم عصر" loading="lazy" class="object-[50%_35%]">
         <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.88)_0%,rgb(10_17_13/.35)_32%,rgb(10_17_13/0)_55%)]"></span>
         <span class="absolute inset-x-0 bottom-0 flex flex-col items-center pb-[clamp(28px,3vw,44px)] text-center">
-          <span class="font-la text-[clamp(1.35rem,1.9vw,1.75rem)] italic text-gold-lit"><bdi>The Journal</bdi></span>
-          <span class="mt-1 text-[clamp(1.5rem,2.2vw,2rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">مجلهٔ بهروز</span>
+          <span class="font-la text-[clamp(1.35rem,1.9vw,1.75rem)] italic text-gold-lit"><bdi>Our Ateliers</bdi></span>
+          <span class="mt-1 text-[clamp(1.5rem,2.2vw,2rem)] font-semibold text-ivory transition-colors duration-300 group-hover:text-gold-lit">یزد و تهران</span>
         </span>
       </a>
 
       <a href="../bespoke.html" class="zoom group aspect-[4/5] md:aspect-[7/10]">
-        <img src="https://images.pexels.com/photos/5830661/pexels-photo-5830661.jpeg?auto=compress&cs=tinysrgb&w=1100&h=1570&fit=crop" alt="دست استادکار در حال برش پارچه با قیچی خیاطی" loading="lazy">
+        <img src="https://images.pexels.com/photos/6461169/pexels-photo-6461169.jpeg?auto=compress&cs=tinysrgb&w=1100&h=1570&fit=crop" alt="دست استادکار در حال نخ کردن سوزن کنار متر خیاطی" loading="lazy">
         <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_13/.88)_0%,rgb(10_17_13/.35)_32%,rgb(10_17_13/0)_55%)]"></span>
         <span class="absolute inset-x-0 bottom-0 flex flex-col items-center pb-[clamp(28px,3vw,44px)] text-center">
           <span class="font-la text-[clamp(1.35rem,1.9vw,1.75rem)] italic text-gold-lit"><bdi>Bespoke Tailoring</bdi></span>
@@ -451,13 +699,33 @@
   </div>
 </section>
 
+<!-- ================= رزرو مشاورهٔ اختصاصی (Appointment) =================
+     الهام: Huntsman — خلوت و تایپوگرافیک، داخل یک قاب نازک طلایی با واترمارک نشان برند. -->
+<section class="py-[clamp(88px,9vw,140px)]" aria-labelledby="appoint-title">
+  <div class="wrap">
+    <div class="relative isolate overflow-hidden border border-gold/35 px-[clamp(24px,5vw,96px)] py-[clamp(56px,7vw,110px)] text-center">
+      <img src="brand/emblem.png" alt="" width="450" height="435" aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[min(520px,70%)] -translate-x-1/2 -translate-y-1/2 opacity-[.04]">
+      <span class="eyebrow justify-center before:hidden">Private Appointment</span>
+      <h2 id="appoint-title" class="mx-auto mt-6 max-w-[18ch] text-[clamp(2rem,3.8vw,3.4rem)] leading-[1.4] font-semibold text-balance">تجربهٔ شخصی‌دوزی با یک گفت‌وگو آغاز می‌شود</h2>
+      <p class="mx-auto mt-6 max-w-[52ch] text-[1.02rem] leading-[2.1] text-ivory-2">جلسهٔ مشاوره برای آشنایی، انتخاب پارچه و اندازه‌گیری است و در کارگاه یزد یا اتاق پروی تهران برگزار می‌شود. پذیرش فقط با وقت قبلی است.</p>
+      <a href="../appointment.html" class="mt-10 inline-block bg-gold px-12 py-4 text-[1rem] font-semibold text-ink transition-colors duration-300 ease-lux hover:bg-gold-lit">رزرو جلسهٔ مشاورهٔ اختصاصی</a>
+
+      <div class="mx-auto mt-[clamp(44px,5vw,64px)] grid max-w-[720px] gap-6 border-t border-hair pt-8 text-[.9rem] sm:grid-cols-3">
+        <div><span class="block text-[.78rem] text-ivory-3">کارگاه یزد</span><a href="tel:+983536240000" dir="ltr" class="mt-1 inline-block text-ivory transition-colors duration-300 hover:text-gold-lit">035 3624 0000</a></div>
+        <div><span class="block text-[.78rem] text-ivory-3">اتاق پروی تهران</span><a href="tel:+982122650000" dir="ltr" class="mt-1 inline-block text-ivory transition-colors duration-300 hover:text-gold-lit">021 2265 0000</a></div>
+        <div><span class="block text-[.78rem] text-ivory-3">پیام در اینستاگرام</span><a href="https://www.instagram.com/behrooz.vip/" target="_blank" rel="noopener" dir="ltr" class="mt-1 inline-block text-ivory transition-colors duration-300 hover:text-gold-lit">@behrooz.vip</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <!-- ================= فوتر ================= -->
 <footer class="border-t border-line bg-ink-2">
   <div class="wrap pt-[clamp(64px,7vw,100px)]">
 
-    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.3fr]">
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.3fr]">
 
       <!-- برند -->
       <div class="sm:col-span-2 lg:col-span-1">
@@ -465,49 +733,56 @@
           <img src="brand/logo.png" alt="Behrooz" width="1280" height="1054" class="h-auto w-[150px]" loading="lazy">
         </a>
         <p class="mt-7 max-w-[38ch] text-[.88rem] leading-[2.1] text-ivory-2">بیش از شش دهه است که خانهٔ بهروز برای مردانی که دقت را می‌شناسند، لباس سفارشی می‌دوزد؛ از الگو و برش دست تا آخرین پرو، در کارگاه یزد و اتاق پروی تهران.</p>
+        <div class="mt-7 flex items-center gap-4">
+          <span class="font-la text-[.8rem] tracking-[.28em] text-gold uppercase">Follow</span>
+          <a href="https://www.instagram.com/behrooz.vip/" rel="noopener" target="_blank" class="inline-flex items-center gap-2 text-[.86rem] text-ivory-2 transition-colors duration-300 hover:text-gold-lit">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.3" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg>
+            <span dir="ltr">@behrooz.vip</span>
+          </a>
+        </div>
       </div>
 
-      <!-- ناوبری -->
-      <nav aria-label="ناوبری فوتر">
-        <h3 class="foot-title">Navigation</h3>
+      <!-- صفحات اصلی -->
+      <nav aria-label="صفحات اصلی">
+        <h3 class="foot-title">The House</h3>
         <ul class="space-y-2.5">
           <li><a href="index.html" class="foot-link">خانه</a></li>
-          <li><a href="../services.html" class="foot-link">خدمات</a></li>
-          <li><a href="../bespoke.html" class="foot-link">شخصی‌دوزی</a></li>
           <li><a href="../about.html" class="foot-link">داستان ما</a></li>
           <li><a href="../branches.html" class="foot-link">شعبه‌ها</a></li>
-          <li><a href="../journal.html" class="foot-link">ژورنال</a></li>
+          <li><a href="../clients.html" class="foot-link">مشتریان</a></li>
+          <li><a href="../journal.html" class="foot-link">مجله</a></li>
+          <li><a href="../faq.html" class="foot-link">پرسش‌های متداول</a></li>
           <li><a href="../contact.html" class="foot-link">تماس</a></li>
         </ul>
       </nav>
 
-      <!-- کالکشن -->
-      <nav aria-label="کالکشن‌ها">
+      <!-- خدمات شخصی‌دوزی -->
+      <nav aria-label="خدمات شخصی‌دوزی">
+        <h3 class="foot-title">Bespoke</h3>
+        <ul class="space-y-2.5">
+          <li><a href="../bespoke.html" class="foot-link">فرآیند سفارش</a></li>
+          <li><a href="../services.html" class="foot-link">خدمات</a></li>
+          <li><a href="../fabrics.html" class="foot-link">پارچه‌ها</a></li>
+          <li><a href="../private-client.html" class="foot-link">سرویس اختصاصی</a></li>
+          <li><a href="../guide.html" class="foot-link">راهنمای اندازه‌گیری</a></li>
+          <li><a href="../appointment.html" class="foot-link">رزرو مشاوره</a></li>
+        </ul>
+      </nav>
+
+      <!-- دسته‌بندی محصولات -->
+      <nav aria-label="دسته‌بندی محصولات">
         <h3 class="foot-title">Collections</h3>
         <ul class="space-y-2.5">
-          <li><a href="../lookbook.html" class="foot-link">همهٔ کالکشن</a></li>
-          <li><a href="../lookbook.html" class="foot-link">کت و شلوار</a></li>
-          <li><a href="../lookbook.html" class="foot-link">تاکسیدو و مجلسی</a></li>
-          <li><a href="../lookbook.html" class="foot-link">پیراهن</a></li>
-          <li><a href="../lookbook.html" class="foot-link">کراوات و دستمال جیب</a></li>
-          <li><a href="../lookbook.html" class="foot-link">کفش دست‌دوز</a></li>
-          <li><a href="../fabrics.html" class="foot-link">پارچه‌ها</a></li>
+          <li><a href="../lookbook.html" class="foot-link">کت‌وشلوار</a></li>
+          <li><a href="../lookbook.html" class="foot-link">پیراهن مردانه</a></li>
+          <li><a href="../lookbook.html" class="foot-link">جلیقه</a></li>
+          <li><a href="../lookbook.html" class="foot-link">کراوات و اکسسوری</a></li>
+          <li><a href="../lookbook.html" class="foot-link">کفش رسمی</a></li>
+          <li><a href="../lookbook.html" class="foot-link">محصولات چرمی</a></li>
         </ul>
       </nav>
 
-      <!-- منابع -->
-      <nav aria-label="منابع">
-        <h3 class="foot-title">Resources</h3>
-        <ul class="space-y-2.5">
-          <li><a href="../appointment.html" class="foot-link">رزرو وقت</a></li>
-          <li><a href="../guide.html" class="foot-link">راهنمای اندازه‌گیری</a></li>
-          <li><a href="../faq.html" class="foot-link">پرسش‌های متداول</a></li>
-          <li><a href="#" class="foot-link">قوانین و شرایط</a></li>
-          <li><a href="#" class="foot-link">حریم خصوصی</a></li>
-        </ul>
-      </nav>
-
-      <!-- ارتباط -->
+      <!-- تماس و نشانی (اطلاعات جای‌نگه‌دار) -->
       <div>
         <h3 class="foot-title">Contact</h3>
         <dl class="space-y-5 text-[.88rem]">
@@ -527,28 +802,12 @@
       </div>
     </div>
 
-    <!-- شبکه‌های اجتماعی + بازگشت به بالا -->
-    <div class="mt-[clamp(48px,6vw,80px)] flex flex-wrap items-center justify-between gap-6 border-t border-hair pt-7">
-      <div class="flex items-center gap-6">
-        <span class="font-la text-[.8rem] tracking-[.28em] text-gold uppercase">Follow Us</span>
-        <a href="https://www.instagram.com/behrooz.vip/" rel="noopener" target="_blank" aria-label="اینستاگرام" class="text-ivory-2 transition-colors duration-300 hover:text-gold-lit">
-          <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.3" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg>
-        </a>
-        <a href="#" aria-label="واتس‌اپ" class="text-ivory-2 transition-colors duration-300 hover:text-gold-lit">
-          <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.3" aria-hidden="true"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.1z"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.2.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.6.4-3-.3a8 8 0 0 1-3.6-3.6c-.7-1.4-.6-2.4-.3-3z"/></svg>
-        </a>
-        <a href="#" aria-label="تلگرام" class="text-ivory-2 transition-colors duration-300 hover:text-gold-lit">
-          <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.3" aria-hidden="true"><path d="M21 4 3 11.2l6 2.1L18 7l-7 7.5.3 5.5 3-3.6 4.4 3.2z"/></svg>
-        </a>
-      </div>
-      <a href="#top" class="arrow-link arrow-up gap-3 text-[.85rem] font-medium text-ivory-2">بازگشت به بالا
-        <svg viewBox="0 0 12 32" class="!h-8 !w-3" aria-hidden="true"><path d="M6 31V1M1 6l5-5 5 5"/></svg></a>
-    </div>
-
-    <!-- کپی‌رایت -->
-    <div class="mt-7 flex flex-wrap justify-between gap-4 border-t border-hair py-6 text-[.78rem] text-ivory-3">
+    <!-- کپی‌رایت + بازگشت به بالا -->
+    <div class="mt-[clamp(48px,6vw,80px)] flex flex-wrap items-center justify-between gap-4 border-t border-hair py-6 text-[.78rem] text-ivory-3">
       <span>© ۱۴۰۵ شخصی‌دوزی بهروز. تمامی حقوق محفوظ است.</span>
-      <span>طراحی و توسعه: <a href="#" class="transition-colors duration-300 hover:text-gold-lit">ویراکل</a></span>
+      <span>طراحی و توسعه: ویراکل</span>
+      <a href="#top" class="arrow-link arrow-up gap-3 text-[.82rem] font-medium text-ivory-2">بازگشت به بالا
+        <svg viewBox="0 0 12 32" class="!h-7 !w-3" aria-hidden="true"><path d="M6 31V1M1 6l5-5 5 5"/></svg></a>
     </div>
   </div>
 </footer>
