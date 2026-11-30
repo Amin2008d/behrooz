@@ -64,12 +64,13 @@
   .arrow-link{
     @apply inline-flex items-center gap-[18px] whitespace-nowrap font-semibold text-ivory transition-colors duration-300 ease-lux hover:text-gold-lit;
   }
-  .arrow-link svg{
-    @apply h-3 w-11 flex-none fill-none stroke-current transition-transform duration-300 ease-lux;
-    stroke-width:1;
-  }
+  .arrow-link svg{@apply flex-none transition-transform duration-300 ease-lux}
   .arrow-link:hover svg{transform:translateX(-5px)}
-  .arrow-link.arrow-up:hover svg{transform:translateY(-4px)}
+
+  /* نشانهٔ سوزن (symbol#needle در صفحه) — به‌جای فلش */
+  .needle{display:inline-block;flex:none;width:45px;height:auto;aspect-ratio:60/16;fill:currentColor}
+  .needle-up{transform:rotate(90deg)}
+  .arrow-link.arrow-up:hover svg{transform:rotate(90deg) translateX(-4px)}
 
   /* قاب عکس: فقط زوم ملایم */
   .zoom{@apply relative block overflow-hidden bg-ink-2}

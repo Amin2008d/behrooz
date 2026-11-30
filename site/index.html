@@ -10,6 +10,10 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<!-- نشانهٔ سوزن (جایگزین فلش در همهٔ لینک‌ها) -->
+<svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <symbol id="needle" viewBox="0 0 60 16"><path fill-rule="evenodd" d="M2 8 50 6.2C55 6.2 58.5 7 58.5 8S55 9.8 50 9.8ZM47.5 7.35H55A.65.65 0 0 1 55 8.65H47.5A.65.65 0 0 1 47.5 7.35Z"/></symbol>
+</svg>
 
 <!-- ================= هدر =================
      بالای صفحه: شفاف و روی عکس هیرو (مثل bijan.com)
@@ -101,7 +105,7 @@
           <span class="absolute top-0 start-0 h-3.5 w-3.5 border-t border-s border-gold" aria-hidden="true"></span>
           <span class="absolute bottom-0 end-0 h-3.5 w-3.5 border-b border-e border-gold" aria-hidden="true"></span>
           رزرو جلسهٔ مشاورهٔ اختصاصی
-          <svg viewBox="0 0 32 12" class="h-3 w-8 fill-none stroke-current transition-transform duration-300 group-hover:-translate-x-1" stroke-width="1" aria-hidden="true"><path d="M31 6H1M6 1 1 6l5 5"/></svg>
+          <svg class="needle transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg>
         </a>
         <a href="#house" class="border-b border-ivory/30 pb-1 text-[.95rem] text-ivory/80 transition-colors duration-300 hover:border-gold hover:text-gold-lit">آشنایی با خانهٔ بهروز</a>
         </div>
@@ -116,13 +120,13 @@
           <p class="flex items-baseline gap-3"><span class="font-la text-[1.5rem] leading-none text-gold">01</span><b class="text-[1.1rem] font-semibold">شخصی‌دوزی</b></p>
           <p class="mt-3 text-[.86rem] leading-[1.9] text-ivory-2">الگوی اختصاصی، برش دست و سه تا چهار نوبت پرو.</p>
           <a href="../bespoke.html" class="arrow-link mt-4 gap-3 border-b border-gold/60 pb-1 text-[.86rem] font-medium">بیشتر بدانید
-            <svg viewBox="0 0 32 12" class="!w-6" aria-hidden="true"><path d="M31 6H1M6 1 1 6l5 5"/></svg></a>
+            <svg class="needle !w-8" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></a>
         </div>
         <div class="border-s border-hair px-[clamp(22px,2vw,32px)] py-[clamp(18px,1.8vw,26px)]">
           <p class="flex items-baseline gap-3"><span class="font-la text-[1.5rem] leading-none text-gold">02</span><b class="text-[1.1rem] font-semibold">فروشگاه</b></p>
           <p class="mt-3 text-[.86rem] leading-[1.9] text-ivory-2">کفش دست‌دوز، کراوات ابریشم و اکسسوری.</p>
           <a href="../lookbook.html" class="arrow-link mt-4 gap-3 border-b border-gold/60 pb-1 text-[.86rem] font-medium">مشاهده
-            <svg viewBox="0 0 32 12" class="!w-6" aria-hidden="true"><path d="M31 6H1M6 1 1 6l5 5"/></svg></a>
+            <svg class="needle !w-8" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></a>
         </div>
       </div>
 
@@ -161,7 +165,7 @@
           <p class="mt-4 max-w-[46ch] text-[1.02rem] leading-[2.1] text-ivory-2">شانه و یقه با لایهٔ مواسب و بخیهٔ دست شکل می‌گیرد؛ همان چیزی که باعث می‌شود کت روی بدن بنشیند، نه این‌که بدن را در خود بگیرد.</p>
           <p class="mt-8 border-s border-gold ps-[22px] font-la text-[clamp(1.3rem,2vw,1.6rem)] leading-normal italic text-gold-lit"><bdi>“Elegance is not to be noticed,</bdi><br><bdi>but to be remembered.”</bdi></p>
           <a href="../about.html" class="arrow-link mt-10">داستان ما
-            <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
+            <svg class="needle" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></a>
           <p class="mt-10 hidden items-center gap-3 text-[.82rem] text-ivory-3 lg:flex">
             <span class="h-px w-8 bg-gold/60"></span>برای دیدن خانهٔ بهروز اسکرول کنید
           </p>
@@ -205,7 +209,7 @@
               <h3 class="text-[clamp(1.6rem,2.6vw,2.3rem)] leading-[1.45] font-semibold">بایگانی الگو</h3>
               <p class="mt-5 text-[1.02rem] leading-[2.1] text-ivory-2">الگوی شما بعد از تحویل به نام خودتان در بایگانی کارگاه می‌ماند. سفارش بعدی از صفر شروع نمی‌شود و همان فرم، دوباره و دقیق ساخته می‌شود.</p>
               <a href="../bespoke.html" class="arrow-link mt-8">فرآیند سفارش
-                <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
+                <svg class="needle" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></a>
             </article>
           </div>
 
@@ -217,52 +221,6 @@
         </div>
 
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= هنر خیاطی (Our Craftsmanship) =================
-     الهام: Huntsman / Kiton / Cesare Attolini — کلوزآپ‌های بزرگ، شبکهٔ نامتقارن ۱۲ستونه.
-     عکس‌ها نمونه‌اند؛ با عکاسی واقعی کارگاه جایگزین شوند. -->
-<section class="bg-ink-2 py-[clamp(88px,9vw,140px)]" aria-labelledby="craft-title">
-  <div class="wrap">
-    <div class="mb-[clamp(44px,5vw,72px)] grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
-      <div>
-        <span class="eyebrow">Our Craftsmanship</span>
-        <h2 id="craft-title" class="mt-6 text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.35] font-semibold">هنر دست،<br>در هر کوک</h2>
-      </div>
-      <p class="max-w-[50ch] text-[1.02rem] leading-[2.1] text-ivory-2 lg:justify-self-end">هر کت در خانهٔ بهروز از ده‌ها ساعت کار دست ساخته می‌شود؛ از نخستین خط گچ روی پارچه تا آخرین کوک سرآستین. این‌ها لحظه‌هایی است که کیفیت در آن شکل می‌گیرد.</p>
-    </div>
-
-    <div class="grid grid-cols-2 gap-x-[clamp(12px,1.6vw,24px)] gap-y-10 lg:grid-cols-12 lg:gap-y-14">
-      <!-- ۰۱ برش: بزرگ -->
-      <figure class="col-span-2 lg:col-span-7 lg:row-span-2">
-        <div class="zoom aspect-[4/3] lg:aspect-[7/8]"><img src="https://images.pexels.com/photos/5830661/pexels-photo-5830661.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="برش پارچه با قیچی خیاطی روی میز کار" loading="lazy" class="object-[60%_50%]"></div>
-        <figcaption class="mt-4 flex items-baseline gap-4"><span class="font-la text-[1.2rem] text-gold">01</span><span><b class="block text-[1.05rem] font-semibold">برش پارچه</b><span class="text-[.88rem] text-ivory-2">هر قطعه با قیچی و دست، روی خطوط الگوی اختصاصی بریده می‌شود.</span></span></figcaption>
-      </figure>
-      <!-- ۰۲ اندازه‌گیری -->
-      <figure class="lg:col-span-5">
-        <div class="zoom aspect-[4/5] lg:aspect-[5/4]"><img src="https://images.pexels.com/photos/6766284/pexels-photo-6766284.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="اندازه‌گیری یقهٔ کت روی مانکن با متر" loading="lazy"></div>
-        <figcaption class="mt-4 flex items-baseline gap-4"><span class="font-la text-[1.2rem] text-gold">02</span><span><b class="block text-[1.05rem] font-semibold">اندازه‌گیری</b><span class="text-[.88rem] text-ivory-2">اندازه‌ها روی بدن و روی کت خام، بارها کنترل می‌شود.</span></span></figcaption>
-      </figure>
-      <!-- ۰۳ دوخت دستی -->
-      <figure class="lg:col-span-5">
-        <div class="zoom aspect-[4/5] lg:aspect-[5/4]"><img src="https://images.pexels.com/photos/36356684/pexels-photo-36356684.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="دوخت دستی با سوزن و نخ" loading="lazy"></div>
-        <figcaption class="mt-4 flex items-baseline gap-4"><span class="font-la text-[1.2rem] text-gold">03</span><span><b class="block text-[1.05rem] font-semibold">دوخت دستی</b><span class="text-[.88rem] text-ivory-2">کوک‌هایی که شکل‌گرفتن شانه و یقه را ممکن می‌کنند.</span></span></figcaption>
-      </figure>
-      <!-- ردیف دوم: سه تصویر با ارتفاع‌های متفاوت -->
-      <figure class="lg:col-span-4">
-        <div class="zoom aspect-[4/5]"><img src="https://images.pexels.com/photos/2989594/pexels-photo-2989594.jpeg?auto=compress&cs=tinysrgb&w=900" alt="جزئیات سرآستین کت و دکمه‌سردست" loading="lazy" class="object-[45%_50%]"></div>
-        <figcaption class="mt-4 flex items-baseline gap-4"><span class="font-la text-[1.2rem] text-gold">04</span><span><b class="block text-[1.05rem] font-semibold">یقه و سرآستین</b><span class="text-[.88rem] text-ivory-2">جزئیاتی که از نزدیک دیده می‌شوند و کیفیت را نشان می‌دهند.</span></span></figcaption>
-      </figure>
-      <figure class="lg:col-span-4 lg:mt-24">
-        <div class="zoom aspect-[4/5]"><img src="https://images.pexels.com/photos/6764990/pexels-photo-6764990.jpeg?auto=compress&cs=tinysrgb&w=900" alt="یقهٔ کت با کوک موقت روی مانکن" loading="lazy"></div>
-        <figcaption class="mt-4 flex items-baseline gap-4"><span class="font-la text-[1.2rem] text-gold">05</span><span><b class="block text-[1.05rem] font-semibold">آماده‌سازی کت</b><span class="text-[.88rem] text-ivory-2">لایه‌گذاری و کوک موقت پیش از پرو.</span></span></figcaption>
-      </figure>
-      <figure class="col-span-2 lg:col-span-4">
-        <div class="zoom aspect-[4/3] lg:aspect-[4/5]"><img src="https://images.pexels.com/photos/6765658/pexels-photo-6765658.jpeg?auto=compress&cs=tinysrgb&w=900" alt="پرو و اصلاح کت روی بدن مشتری" loading="lazy" class="object-[35%_50%]"></div>
-        <figcaption class="mt-4 flex items-baseline gap-4"><span class="font-la text-[1.2rem] text-gold">06</span><span><b class="block text-[1.05rem] font-semibold">پرو و اصلاح</b><span class="text-[.88rem] text-ivory-2">هر پرو، فرم لباس را یک قدم به بدن نزدیک‌تر می‌کند.</span></span></figcaption>
-      </figure>
     </div>
   </div>
 </section>
@@ -309,7 +267,7 @@
 
     <div class="mt-[clamp(48px,5vw,72px)] flex justify-center">
       <a href="../bespoke.html" class="arrow-link">جزئیات فرآیند سفارش
-        <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
+        <svg class="needle" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></a>
     </div>
   </div>
 </section>
@@ -361,7 +319,7 @@
 
         <div class="mt-[clamp(20px,2.4vw,32px)] flex justify-end">
           <a href="../lookbook.html" class="arrow-link text-[.92rem]">مشاهدهٔ همهٔ مجموعه‌ها
-            <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
+            <svg class="needle" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></a>
         </div>
       </div>
 
@@ -378,7 +336,7 @@
         <h2 class="mt-5 text-[clamp(1.7rem,3vw,2.5rem)] font-semibold">منتخب کالکشن</h2>
       </div>
       <a href="../lookbook.html" class="arrow-link">مشاهدهٔ همه
-        <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
+        <svg class="needle" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></a>
     </div>
 
     <div class="grid grid-cols-2 gap-x-[clamp(12px,1.6vw,24px)] gap-y-10 lg:grid-cols-4">
@@ -432,7 +390,7 @@
       <h2 id="fabric-title" class="mt-6 text-[clamp(2rem,3.4vw,3rem)] leading-[1.35] font-semibold">پارچه،<br>نخستین انتخاب</h2>
       <p class="mt-6 text-[1.02rem] leading-[2.1] text-ivory-2">پیش از هر برش، پارچه را باید دید و لمس کرد. در جلسهٔ مشاوره، نمونه‌ها کنار هم روی میز قرار می‌گیرند تا بافت، وزن و رنگ را از نزدیک انتخاب کنید.</p>
       <a href="../fabrics.html" class="arrow-link mt-10">مشاهدهٔ مجموعهٔ پارچه‌ها
-        <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
+        <svg class="needle" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></a>
     </div>
 
     <ul class="grid grid-cols-2 gap-[clamp(8px,1vw,14px)] md:grid-cols-4">
@@ -520,7 +478,7 @@
         <h2 id="clients-title" class="mt-6 text-[clamp(2rem,3.4vw,3rem)] leading-[1.35] font-semibold">روایت مشتریان</h2>
       </div>
       <a href="../clients.html" class="arrow-link">مشتریان خانهٔ بهروز
-        <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
+        <svg class="needle" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></a>
     </div>
 
     <figure class="grid items-center gap-10 border-y border-hair py-[clamp(32px,4vw,56px)] lg:grid-cols-[.8fr_1.2fr] lg:gap-[clamp(40px,5vw,88px)]">
@@ -623,7 +581,7 @@
         <h2 id="journal-title" class="mt-6 text-[clamp(2rem,3.4vw,3rem)] leading-[1.35] font-semibold">مجلهٔ بهروز</h2>
       </div>
       <a href="../journal.html" class="arrow-link">همهٔ مقاله‌ها
-        <svg viewBox="0 0 44 12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5"/></svg></a>
+        <svg class="needle" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></a>
     </div>
 
     <div class="grid gap-x-[clamp(20px,3vw,48px)] gap-y-12 lg:grid-cols-[1.3fr_1fr]">
@@ -643,7 +601,7 @@
             <span>
               <span class="block text-[.8rem] text-gold">پارچه</span>
               <h3 class="mt-2 text-[1.12rem] leading-[1.6] font-semibold transition-colors duration-300 group-hover:text-gold-lit">راهنمای انتخاب پارچه: وزن، بافت و فصل</h3>
-              <span class="mt-4 inline-flex items-center gap-3 text-[.85rem] text-ivory-2">مطالعه<svg viewBox="0 0 32 12" class="h-3 w-6 fill-none stroke-current" stroke-width="1" aria-hidden="true"><path d="M31 6H1M6 1 1 6l5 5"/></svg></span>
+              <span class="mt-4 inline-flex items-center gap-3 text-[.85rem] text-ivory-2">مطالعه<svg class="needle w-8" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></span>
             </span>
           </a>
         </article>
@@ -653,7 +611,7 @@
             <span>
               <span class="block text-[.8rem] text-gold">شخصی‌دوزی</span>
               <h3 class="mt-2 text-[1.12rem] leading-[1.6] font-semibold transition-colors duration-300 group-hover:text-gold-lit">کت‌وشلوار آماده یا شخصی‌دوزی؛ تفاوت در چیست؟</h3>
-              <span class="mt-4 inline-flex items-center gap-3 text-[.85rem] text-ivory-2">مطالعه<svg viewBox="0 0 32 12" class="h-3 w-6 fill-none stroke-current" stroke-width="1" aria-hidden="true"><path d="M31 6H1M6 1 1 6l5 5"/></svg></span>
+              <span class="mt-4 inline-flex items-center gap-3 text-[.85rem] text-ivory-2">مطالعه<svg class="needle w-8" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></span>
             </span>
           </a>
         </article>
@@ -807,7 +765,7 @@
       <span>© ۱۴۰۵ شخصی‌دوزی بهروز. تمامی حقوق محفوظ است.</span>
       <span>طراحی و توسعه: ویراکل</span>
       <a href="#top" class="arrow-link arrow-up gap-3 text-[.82rem] font-medium text-ivory-2">بازگشت به بالا
-        <svg viewBox="0 0 12 32" class="!h-7 !w-3" aria-hidden="true"><path d="M6 31V1M1 6l5-5 5 5"/></svg></a>
+        <svg class="needle needle-up !w-8" viewBox="0 0 60 16" aria-hidden="true"><use href="#needle"/></svg></a>
     </div>
   </div>
 </footer>
